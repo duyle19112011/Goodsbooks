@@ -251,6 +251,14 @@
       padding-top: 12px; border-top: 1px solid var(--border); margin-bottom: 12px;
       font-weight: 700;
     }
+    .check-row {
+      display: flex; flex-direction: row; align-items: flex-start; gap: 8px; margin-bottom: 12px;
+    }
+    .check-row input[type="checkbox"] { width: auto; margin-top: 4px; }
+    .check-row label { font-size: 13px; font-weight: 500; color: #cbd5e1; }
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .terms-body h3 { font-size: 15px; margin: 12px 0 6px; }
+    .terms-body p { margin: 0 0 8px; }
   </style>
 </head>
 <body>
@@ -326,8 +334,12 @@
       <form id="authForm">
         <div id="registerFields" style="display:none;">
           <div class="field">
-            <label for="regName">Tên hiển thị</label>
-            <input id="regName" type="text" placeholder="Nên dùng biệt danh, ví dụ: Bạn An 10A1" />
+            <label for="regName">Tên hiển thị (công khai)</label>
+            <input id="regName" type="text" placeholder="Ví dụ: Hello Kitty" />
+          </div>
+          <div class="field">
+            <label for="regFullName">Họ và tên thật (không công khai)</label>
+            <input id="regFullName" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
           </div>
           <div class="field">
             <label for="regPhone">Số điện thoại</label>
@@ -341,9 +353,9 @@
         </div>
 
         <div class="field">
-          <label for="authUsername">Tên đăng nhập (3–20 ký tự: chữ thường, số, gạch dưới)</label>
+          <label for="authUsername">Tên đăng nhập (3–20 ký tự, chữ thường, không dấu, số, gạch dưới)</label>
           <input id="authUsername" type="text" required minlength="3" maxlength="20"
-                 placeholder="Ví dụ: an_10a1" autocomplete="username" />
+                 placeholder="Ví dụ: nguyen_van_a" autocomplete="username" />
         </div>
 
         <div class="field">
@@ -351,13 +363,19 @@
           <input id="authPass" type="password" required minlength="8" placeholder="Ví dụ: Nguyenvana@1234" />
         </div>
 
-        <div id="termsRow" class="field" style="display:none; flex-direction:row; align-items:flex-start; gap:8px;">
-          <input id="regAgree" type="checkbox" style="width:auto; margin-top:4px;" />
-          <label for="regAgree" style="font-weight:500;">
-            Tôi đã đọc và đồng ý với
-            <button type="button" id="btnOpenTerms" class="link-btn">Thỏa thuận sử dụng</button>
-            và <button type="button" id="btnOpenTerms2" class="link-btn">Quyền sử dụng dữ liệu</button>
-          </label>
+        <div id="termsRow" style="display:none;">
+          <div class="check-row">
+            <input id="regAge" type="checkbox" />
+            <label for="regAge">Tôi từ đủ 14 tuổi trở lên</label>
+          </div>
+          <div class="check-row">
+            <input id="regAgree" type="checkbox" />
+            <label for="regAgree">
+              Tôi đã đọc và đồng ý với
+              <button type="button" id="btnOpenTerms" class="link-btn">Thỏa thuận sử dụng</button>
+              và <button type="button" id="btnOpenTerms2" class="link-btn">Quyền sử dụng dữ liệu</button>
+            </label>
+          </div>
         </div>
 
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
@@ -383,7 +401,7 @@
     </div>
   </div>
 
-  <!-- Modal Đăng tin 6 trường -->
+  <!-- Modal Đăng tin -->
   <div id="postModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
       <div class="modal-head">
@@ -395,8 +413,8 @@
 
       <form id="postForm">
         <div class="field">
-          <label for="pSellerName">Tên người bán</label>
-          <input id="pSellerName" type="text" required placeholder="Nhập tên người bán" />
+          <label for="pSellerName">Tên người bán (tên hiển thị hoặc biệt danh)</label>
+          <input id="pSellerName" type="text" required placeholder="Ví dụ: Hello Kitty" />
         </div>
         <div class="field">
           <label for="pTitle">Tên vật phẩm</label>
@@ -419,9 +437,16 @@
           <input id="pPrice" type="number" min="0" step="1000" value="0" required />
         </div>
         <div class="field">
-          <label for="pImage">Ảnh món đồ (ảnh thật, không dùng ảnh AI)</label>
+          <label for="pImage">Ảnh món đồ</label>
           <input id="pImage" type="file" accept="image/*" />
         </div>
+
+        <div class="check-row">
+          <input id="pRights" type="checkbox" />
+          <label for="pRights">Tôi cam kết ảnh và nội dung là do tôi tự chụp, tự soạn hoặc có quyền sử dụng hợp pháp, không dùng ảnh AI.</label>
+        </div>
+
+        <p class="hint">Giao nhận chỉ vào giờ ra chơi, trước hoặc sau giờ học, tại khu vực nhà trường quy định hoặc ở nhà. Không giao dịch trong giờ học.</p>
 
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
           <button type="button" id="btnCancelPost" class="btn-ghost">Hủy</button>
@@ -468,6 +493,11 @@
           <input id="eImage" type="file" accept="image/*" />
         </div>
 
+        <div class="check-row">
+          <input id="eRights" type="checkbox" />
+          <label for="eRights">Nếu đổi ảnh: tôi cam kết ảnh mới là ảnh thật do tôi chụp, không dùng ảnh AI.</label>
+        </div>
+
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
           <button type="button" id="btnCancelEdit" class="btn-ghost">Hủy</button>
           <button type="submit" id="btnSubmitEdit" class="btn-primary">Lưu thay đổi</button>
@@ -508,36 +538,60 @@
         <h2>📜 Thỏa thuận sử dụng</h2>
         <button type="button" id="btnCloseTerms" class="btn-ghost">✕</button>
       </div>
-      <div style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
-        <p style="color:var(--muted); font-size:12px;">Phiên bản nháp 3 (cần nhà trường phê duyệt trước khi công bố)</p>
+      <div class="terms-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
+        <p style="color:var(--muted); font-size:12px;">Phiên bản nháp 4 (cần nhà trường phê duyệt trước khi công bố)</p>
 
-        <h3 style="font-size:15px; margin:12px 0 6px;">PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
+        <h3>PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
 
-        <p><strong>Điều 1. Đối tượng sử dụng.</strong> Website được tạo ra để học sinh, giáo viên và nhân viên Trường THPT Phước Vĩnh mua bán, cho tặng hoặc trao đổi đồ dùng học tập và đồ cũ. Học sinh dưới 18 tuổi chỉ được đăng ký và sử dụng khi có sự đồng ý của phụ huynh hoặc người giám hộ.</p>
+        <p><strong>Điều 1. Đối tượng sử dụng và Đơn vị vận hành.</strong> Website được tạo ra dành riêng cho học sinh (từ đủ 14 tuổi trở lên), giáo viên và nhân viên đang học tập, công tác tại Trường THPT Phước Vĩnh để mua bán, cho tặng hoặc trao đổi đồ dùng học tập và đồ cũ.</p>
+        <p>Người dùng dưới 14 tuổi không thuộc đối tượng được đăng ký tài khoản. Đối với học sinh từ đủ 14 tuổi đến dưới 18 tuổi, việc tham gia mua bán, trao đổi chỉ áp dụng cho các vật dụng phục vụ nhu cầu học tập, sinh hoạt, giải trí hằng ngày và khuyến khích có sự trao đổi, thông báo với phụ huynh hoặc người giám hộ.</p>
+        <p>Ban quản trị là nhóm "5 Anh Em Siêu Nhân", hoạt động dưới sự giám sát và hỗ trợ của Đoàn Thanh niên, Ban Giám hiệu Trường THPT Phước Vĩnh.</p>
+
         <p><strong>Điều 2. Nội dung được phép đăng.</strong> Người dùng chỉ được đăng sản phẩm có nguồn gốc rõ ràng và phù hợp với môi trường giáo dục. Không được đăng hàng giả, hàng nhái, hàng không rõ nguồn gốc, hàng cấm theo quy định pháp luật, vật phẩm có nội dung bạo lực, khiêu dâm, kích động hoặc xúc phạm, và quảng cáo sai sự thật.</p>
-        <p><strong>Điều 3. Mô tả và hình ảnh sản phẩm.</strong> Người bán phải mô tả đúng tình trạng sản phẩm, bao gồm mức độ hao mòn, lỗi (nếu có) và đầy đủ phụ kiện. Ảnh đăng phải là ảnh thật của sản phẩm đang bán. Không sử dụng ảnh do AI tạo ra, ảnh lấy từ mạng hoặc ảnh đã chỉnh sửa làm sai lệch tình trạng sản phẩm để thay cho ảnh thật.</p>
+
+        <p><strong>Điều 3. Mô tả sản phẩm.</strong> Người bán phải mô tả đúng tình trạng sản phẩm, bao gồm mức độ hao mòn, lỗi (nếu có) và đầy đủ phụ kiện. Ảnh đăng phải là ảnh thật của sản phẩm đang bán, không được phép sử dụng ảnh AI trong bài đăng.</p>
+
         <p><strong>Điều 4. Kiểm duyệt bài đăng.</strong> Bài đăng mới và bài đăng đã sửa nội dung sẽ ở trạng thái chờ duyệt. Ban quản trị có quyền duyệt, từ chối hoặc gỡ bài đăng không phù hợp mà không cần báo trước. Bài bị từ chối sẽ không hiển thị công khai.</p>
+
         <p><strong>Điều 5. Vai trò của website và nhà trường.</strong> Website chỉ là nơi kết nối người mua và người bán. Nhà trường và ban quản trị không tham gia giao dịch, không kiểm định chất lượng sản phẩm và không chịu trách nhiệm về việc giao nhận, thanh toán hay chất lượng hàng hóa giữa các bên.</p>
-        <p><strong>Điều 6. Thanh toán, đổi trả, hủy giao dịch và giải quyết tranh chấp.</strong></p>
-        <p>• Người dùng tự thỏa thuận hình thức thanh toán. Ban quản trị khuyến khích ưu tiên giao dịch trực tiếp, kiểm tra kỹ tình trạng sản phẩm trước khi thanh toán, và hạn chế chuyển khoản trước để tránh rủi ro lừa đảo.</p>
-        <p>• Các bên tự thỏa thuận về việc đổi trả và hủy giao dịch. Khi hàng không đúng mô tả, người bán không giao hàng hoặc người mua không nhận hàng, các bên cần trao đổi trực tiếp với nhau trước tiên.</p>
-        <p>• Nếu không thống nhất được, người bị ảnh hưởng có thể gửi yêu cầu hỗ trợ đến ban quản trị qua [địa chỉ liên hệ]. Ban quản trị sẽ tiếp nhận, xem xét và hỗ trợ hòa giải trong thời hạn 7 ngày. Quyết định hòa giải của ban quản trị mang tính hỗ trợ, không thay thế quyền khởi kiện của các bên theo quy định pháp luật.</p>
-        <p><strong>Điều 7. Báo cáo bài đăng vi phạm.</strong> Mọi người dùng có quyền báo cáo bài đăng vi phạm bằng nút "Báo cáo" trên từng bài. Ban quản trị sẽ xem xét các báo cáo và xử lý theo Điều 8. Người báo cáo phải nêu rõ lý do và không được báo cáo sai sự thật hoặc lạm dụng chức năng này.</p>
-        <p><strong>Điều 8. Xử lý vi phạm.</strong> Tùy theo mức độ vi phạm, ban quản trị có thể áp dụng một hoặc nhiều biện pháp sau: nhắc nhở; gỡ bài đăng; tạm khóa tài khoản trong thời gian nhất định; xóa vĩnh viễn tài khoản và toàn bộ bài đăng. Trường hợp vi phạm nghiêm trọng hoặc có dấu hiệu vi phạm pháp luật, nhà trường có thể phối hợp với phụ huynh hoặc cơ quan chức năng để xử lý.</p>
-        <p><strong>Điều 9. Trách nhiệm của người dùng.</strong> Người dùng chịu trách nhiệm về nội dung mình đăng và về việc giữ bí mật tài khoản, mật khẩu của mình. Không được mạo danh người khác, không được dùng website để lừa đảo, quấy rối hoặc gây ảnh hưởng đến người dùng khác.</p>
 
-        <h3 style="font-size:15px; margin:12px 0 6px;">PHẦN B. QUYỀN SỬ DỤNG DỮ LIỆU</h3>
+        <p><strong>Điều 6. Quy định về giao nhận và thanh toán.</strong> Việc giao nhận sản phẩm chỉ được thực hiện vào giờ ra chơi, trước hoặc sau giờ học tại các khu vực giao dịch được nhà trường và ban quản trị chuẩn bị hoặc ở nhà. Người dùng tuyệt đối không giao dịch trong giờ học hoặc làm ảnh hưởng đến trật tự, mỹ quan nhà trường.</p>
+        <p>Người dùng tự thỏa thuận hình thức thanh toán. Ban quản trị khuyến khích ưu tiên giao dịch trực tiếp (kiểm tra kỹ tình trạng sản phẩm trước khi thanh toán) và hạn chế chuyển khoản trước để tránh rủi ro lừa đảo.</p>
 
-        <p><strong>Điều 10. Dữ liệu được thu thập.</strong> Website thu thập các thông tin sau: địa chỉ Gmail đăng ký, tên đăng nhập, tên hiển thị, số điện thoại, nội dung bài đăng, hình ảnh đăng tải, nội dung hỏi đáp và thông tin đăng nhập cơ bản.</p>
-        <p><strong>Điều 11. Mục đích sử dụng dữ liệu.</strong> Dữ liệu chỉ được dùng để đăng nhập và quản lý tài khoản, hiển thị bài đăng, kết nối người mua và người bán, kiểm duyệt nội dung, xử lý báo cáo và tranh chấp, và bảo đảm an toàn cho người dùng.</p>
-        <p><strong>Điều 12. Hiển thị thông tin cá nhân.</strong> Địa chỉ Gmail không được công khai. Số điện thoại chỉ hiển thị cho ban quản trị và Phó Admin khối. Địa chỉ chỉ hiển thị ở cấp xã hoặc khu vực. Người dùng nên sử dụng biệt danh thay cho họ tên đầy đủ khi đăng bài.</p>
-        <p><strong>Điều 13. Chia sẻ dữ liệu.</strong> Website không bán dữ liệu cá nhân và không chia sẻ cho bên thứ ba vì mục đích thương mại. Dữ liệu chỉ được cung cấp khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định pháp luật, hoặc khi nhà trường phối hợp với phụ huynh trong trường hợp cần thiết để bảo vệ học sinh.</p>
-        <p><strong>Điều 14. Quyền của người dùng.</strong> Người dùng có quyền xem và chỉnh sửa thông tin cá nhân của mình trên website; yêu cầu xóa tài khoản và dữ liệu liên quan bằng cách liên hệ ban quản trị qua [địa chỉ liên hệ]. Yêu cầu sẽ được xử lý trong 7 ngày.</p>
-        <p><strong>Điều 15. Bảo mật.</strong> Mật khẩu được mã hóa và không ai, kể cả ban quản trị, có thể xem được. Người dùng không nên chia sẻ mật khẩu cho người khác. Nếu phát hiện truy cập trái phép, người dùng cần báo ngay cho ban quản trị.</p>
+        <p><strong>Điều 7. Đổi trả, hủy giao dịch và giải quyết tranh chấp.</strong> Các bên tự thỏa thuận về việc đổi trả và hủy giao dịch. Khi hàng không đúng mô tả, người bán không giao hàng hoặc người mua không nhận hàng, các bên cần trao đổi trực tiếp với nhau trước tiên.</p>
+        <p>Nếu không thống nhất được, người bị ảnh hưởng có thể gửi yêu cầu hỗ trợ đến ban quản trị qua kênh liên hệ ở cuối văn bản. Ban quản trị sẽ tiếp nhận, xem xét và hỗ trợ hòa giải trong thời hạn 7 ngày làm việc. Quyết định hòa giải của ban quản trị mang tính hỗ trợ, không thay thế quyền khởi kiện của các bên theo quy định pháp luật.</p>
 
-        <h3 style="font-size:15px; margin:12px 0 6px;">PHẦN C. HIỆU LỰC</h3>
+        <p><strong>Điều 8. Báo cáo bài đăng vi phạm.</strong> Mọi người dùng có quyền báo cáo bài đăng vi phạm bằng nút "Báo cáo" trên từng bài. Ban quản trị sẽ xem xét các báo cáo và xử lý theo Điều 9. Người báo cáo phải nêu rõ lý do và không được báo cáo sai sự thật hoặc lạm dụng chức năng này.</p>
 
-        <p><strong>Điều 16.</strong> Thỏa thuận này có hiệu lực kể từ khi người dùng đồng ý khi đăng ký tài khoản. Khi có thay đổi nội dung, ban quản trị sẽ thông báo trên website và phiên bản mới sẽ được áp dụng sau khi người dùng xác nhận lại.</p>
+        <p><strong>Điều 9. Xử lý vi phạm.</strong> Tùy theo mức độ vi phạm, ban quản trị có thể áp dụng một hoặc nhiều biện pháp sau: nhắc nhở; gỡ bài đăng; tạm khóa tài khoản trong thời gian nhất định; xóa vĩnh viễn tài khoản và toàn bộ bài đăng. Trường hợp vi phạm nghiêm trọng hoặc có dấu hiệu vi phạm pháp luật, nhà trường có thể phối hợp với phụ huynh hoặc cơ quan chức năng để xử lý.</p>
+
+        <p><strong>Điều 10. Trách nhiệm của người dùng.</strong> Người dùng chịu trách nhiệm về nội dung mình đăng và về việc giữ bí mật tài khoản, mật khẩu của mình. Không được mạo danh người khác, không được dùng website để lừa đảo, quấy rối hoặc gây ảnh hưởng đến người dùng khác.</p>
+
+        <h3>PHẦN B. QUYỀN SỬ DỤNG DỮ LIỆU</h3>
+
+        <p><strong>Điều 11. Dữ liệu được thu thập.</strong> Website thu thập các thông tin sau: địa chỉ Gmail đăng ký, họ và tên, tên hiển thị, tên đăng ký, số điện thoại, nội dung bài đăng, hình ảnh đăng tải, nội dung hỏi đáp và thông tin đăng nhập cơ bản khác.</p>
+
+        <p><strong>Điều 12. Quyền sở hữu trí tuệ và sử dụng hình ảnh bài đăng.</strong> Người đăng bài cam kết hình ảnh và nội dung sản phẩm là do mình tự chụp, tự biên soạn hoặc có quyền sử dụng hợp pháp, không sao chép trái phép hay vi phạm bản quyền của bất kỳ cá nhân, tổ chức nào.</p>
+        <p>Khi đăng tải nội dung lên website, người dùng đồng ý cấp cho ban quản trị quyền lưu trữ, hiển thị và sử dụng hình ảnh, thông tin sản phẩm đó trên hệ thống để phục vụ mục đích vận hành, kiểm duyệt và quảng bá hoạt động trao đổi đồ dùng trong nội bộ nhà trường.</p>
+
+        <p><strong>Điều 13. Mục đích sử dụng dữ liệu.</strong> Dữ liệu chỉ được dùng để đăng nhập và quản lý tài khoản, hiển thị bài đăng, kết nối người mua và người bán, kiểm duyệt nội dung, xử lý báo cáo và tranh chấp, và bảo đảm an toàn cho người dùng.</p>
+
+        <p><strong>Điều 14. Hiển thị thông tin cá nhân.</strong> Họ tên thật và địa chỉ Gmail không được công khai. Số điện thoại và thông tin liên hệ khác chỉ được hiển thị theo quy định cụ thể của nhà trường. Người dùng nên sử dụng biệt danh (tên hiển thị) thay cho họ tên đầy đủ khi đăng bài.</p>
+
+        <p><strong>Điều 15. Chia sẻ dữ liệu.</strong> Website không bán dữ liệu cá nhân và không chia sẻ cho bên thứ ba vì mục đích thương mại. Dữ liệu chỉ được cung cấp khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định pháp luật, hoặc khi nhà trường phối hợp với phụ huynh trong trường hợp cần thiết để bảo vệ học sinh.</p>
+
+        <p><strong>Điều 16. Quyền của người dùng.</strong> Người dùng có quyền xem và chỉnh sửa thông tin cá nhân của mình trên website; yêu cầu xóa tài khoản và dữ liệu liên quan bằng cách liên hệ ban quản trị qua kênh liên hệ ở cuối văn bản. Yêu cầu sẽ được xử lý trong 7 ngày làm việc.</p>
+        <p>Khi người dùng yêu cầu xóa tài khoản (hoặc khi học sinh đã tốt nghiệp ra trường, giáo viên/nhân viên chuyển công tác), toàn bộ thông tin cá nhân sẽ được xóa hoặc ẩn danh. Tuy nhiên, các dữ liệu liên quan đến lịch sử giao dịch, khiếu nại hoặc báo cáo vi phạm (nếu có) sẽ được lưu giữ tối đa 6 tháng kể từ thời điểm xóa tài khoản để phục vụ giải quyết tranh chấp phát sinh, sau đó sẽ bị xóa vĩnh viễn.</p>
+
+        <p><strong>Điều 17. Bảo mật.</strong> Mật khẩu được mã hóa để không ai, kể cả ban quản trị, có thể xem được. Người dùng không nên chia sẻ mật khẩu cho người khác. Nếu phát hiện truy cập trái phép, người dùng cần báo ngay cho ban quản trị.</p>
+
+        <h3>PHẦN C. HIỆU LỰC</h3>
+
+        <p><strong>Điều 18. Hiệu lực thi hành.</strong> Thỏa thuận này có hiệu lực kể từ khi người dùng đồng ý khi đăng ký tài khoản. Khi có thay đổi nội dung, ban quản trị sẽ thông báo trên website và phiên bản mới sẽ được áp dụng sau khi người dùng xác nhận lại.</p>
+
+        <h3>PHẦN D. KÊNH LIÊN HỆ</h3>
+
+        <p>Ban quản trị: supporteduswap@gmail.com</p>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
         <button type="button" id="btnCloseTerms2" class="btn-ghost">Đóng</button>
@@ -589,7 +643,7 @@
 
     const PUBLIC_ITEM_COLS = "id,user_id,post_type,seller_name,title,condition,address,price,image_url,is_sold,is_pinned,created_at";
     const CART_STORAGE_KEY = "tt_cart_item_ids_v1";
-    const TERMS_VERSION = "draft-v3";
+    const TERMS_VERSION = "draft-v4";
     const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
     let currentUser = null;
@@ -627,17 +681,20 @@
     const btnSendReset = document.getElementById("btnSendReset");
 
     const termsModal = document.getElementById("termsModal");
+    const regAge = document.getElementById("regAge");
     const regAgree = document.getElementById("regAgree");
 
     const postModal = document.getElementById("postModal");
     const postErr = document.getElementById("postErr");
     const postForm = document.getElementById("postForm");
     const btnSubmitPost = document.getElementById("btnSubmitPost");
+    const pRights = document.getElementById("pRights");
 
     const editModal = document.getElementById("editModal");
     const editErr = document.getElementById("editErr");
     const editForm = document.getElementById("editForm");
     const btnSubmitEdit = document.getElementById("btnSubmitEdit");
+    const eRights = document.getElementById("eRights");
 
     const recoveryModal = document.getElementById("recoveryModal");
     const recoveryErr = document.getElementById("recoveryErr");
@@ -851,7 +908,7 @@
       hideBox(authErr);
       forgotBox.classList.remove("show");
       registerFields.style.display = register ? "block" : "none";
-      termsRow.style.display = register ? "flex" : "none";
+      termsRow.style.display = register ? "block" : "none";
       btnOpenForgot.style.display = register ? "none" : "inline-block";
       authTitle.textContent = register ? "Đăng ký tài khoản" : "Đăng nhập";
       btnSubmitAuth.textContent = register ? "Đăng ký" : "Đăng nhập";
@@ -894,6 +951,7 @@
       document.getElementById("ePhone").value = ("phone" in it) ? (it.phone || "") : "";
       document.getElementById("ePrice").value = Number(it.price || 0);
       document.getElementById("eImage").value = "";
+      eRights.checked = false;
       editModal.classList.add("open");
     }
 
@@ -983,8 +1041,12 @@
 
         if (isRegisterMode) {
           const displayName = document.getElementById("regName").value.trim();
+          const fullName = document.getElementById("regFullName").value.trim();
           const phone = document.getElementById("regPhone").value.trim();
-          if (!displayName || !phone) throw new Error("Vui lòng nhập đầy đủ Tên hiển thị và Số điện thoại.");
+          if (!displayName || !fullName || !phone) {
+            throw new Error("Vui lòng nhập đầy đủ Tên hiển thị, Họ và tên thật và Số điện thoại.");
+          }
+          if (!regAge.checked) throw new Error("Chỉ học sinh từ đủ 14 tuổi trở lên mới được đăng ký.");
           if (!regAgree.checked) throw new Error("Bạn cần đồng ý Thỏa thuận sử dụng và Quyền sử dụng dữ liệu để đăng ký.");
 
           const { data: available, error: chkErr } = await sb.rpc("tt_username_available", { p_username: username });
@@ -997,8 +1059,10 @@
             options: {
               data: {
                 name: displayName,
+                full_name: fullName,
                 phone,
                 username,
+                age_confirmed: true,
                 terms_version: TERMS_VERSION,
                 terms_accepted_at: new Date().toISOString()
               }
@@ -1073,6 +1137,7 @@
       e.preventDefault();
       hideBox(postErr);
       if (!currentUser) return openAuthModal(false);
+      if (!pRights.checked) return showBox(postErr, "Bạn cần xác nhận quyền sử dụng hình ảnh và nội dung trước khi đăng.");
 
       const seller_name = document.getElementById("pSellerName").value.trim();
       const title = document.getElementById("pTitle").value.trim();
@@ -1097,7 +1162,8 @@
           price,
           image_url,
           is_sold: false,
-          is_pinned: false
+          is_pinned: false,
+          rights_confirmed: true
         });
         if (insErr) throw new Error("Lỗi lưu tin: " + insErr.message);
 
@@ -1120,6 +1186,10 @@
       if (!item) return showBox(editErr, "Bài đăng không còn tồn tại.");
 
       const file = document.getElementById("eImage").files[0];
+      if (file && !eRights.checked) {
+        return showBox(editErr, "Bạn cần xác nhận quyền sử dụng ảnh mới trước khi lưu.");
+      }
+
       const payload = {
         title: document.getElementById("eTitle").value.trim(),
         condition: document.getElementById("eCondition").value.trim(),
@@ -1131,7 +1201,10 @@
       btnSubmitEdit.disabled = true;
 
       try {
-        if (file) payload.image_url = await uploadOptionalImage(file);
+        if (file) {
+          payload.image_url = await uploadOptionalImage(file);
+          payload.rights_confirmed = true;
+        }
 
         const { data, error } = await sb.from("tt_items").update(payload).eq("id", id).select();
         if (error) throw new Error("Lỗi sửa bài: " + error.message);
@@ -1175,7 +1248,8 @@
           price: 0,
           image_url,
           is_sold: false,
-          is_pinned: false
+          is_pinned: false,
+          rights_confirmed: true
         });
         if (insErr) throw new Error("Lỗi đăng thông báo: " + insErr.message);
 
