@@ -327,7 +327,7 @@
         <div id="registerFields" style="display:none;">
           <div class="field">
             <label for="regName">Tên hiển thị</label>
-            <input id="regName" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
+            <input id="regName" type="text" placeholder="Nên dùng biệt danh, ví dụ: Bạn An 10A1" />
           </div>
           <div class="field">
             <label for="regPhone">Số điện thoại</label>
@@ -341,8 +341,23 @@
         </div>
 
         <div class="field">
+          <label for="authUsername">Tên đăng nhập (3–20 ký tự: chữ thường, số, gạch dưới)</label>
+          <input id="authUsername" type="text" required minlength="3" maxlength="20"
+                 placeholder="Ví dụ: an_10a1" autocomplete="username" />
+        </div>
+
+        <div class="field">
           <label for="authPass">Mật khẩu (tối thiểu 8 ký tự)</label>
           <input id="authPass" type="password" required minlength="8" placeholder="Ví dụ: Nguyenvana@1234" />
+        </div>
+
+        <div id="termsRow" class="field" style="display:none; flex-direction:row; align-items:flex-start; gap:8px;">
+          <input id="regAgree" type="checkbox" style="width:auto; margin-top:4px;" />
+          <label for="regAgree" style="font-weight:500;">
+            Tôi đã đọc và đồng ý với
+            <button type="button" id="btnOpenTerms" class="link-btn">Thỏa thuận sử dụng</button>
+            và <button type="button" id="btnOpenTerms2" class="link-btn">Quyền sử dụng dữ liệu</button>
+          </label>
         </div>
 
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
@@ -392,8 +407,8 @@
           <input id="pCondition" type="text" required placeholder="Ví dụ: Mới 95%, cũ, còn dùng tốt..." />
         </div>
         <div class="field">
-          <label for="pAddress">Địa chỉ</label>
-          <input id="pAddress" type="text" required placeholder="Ví dụ: TP.HCM, xã Phú Giáo" />
+          <label for="pAddress">Địa chỉ (chỉ ghi xã hoặc khu vực, không ghi số nhà)</label>
+          <input id="pAddress" type="text" required placeholder="Ví dụ: Phước Vĩnh" />
         </div>
         <div class="field">
           <label for="pPhone">Số điện thoại</label>
@@ -404,7 +419,7 @@
           <input id="pPrice" type="number" min="0" step="1000" value="0" required />
         </div>
         <div class="field">
-          <label for="pImage">Ảnh món đồ</label>
+          <label for="pImage">Ảnh món đồ (ảnh thật, không dùng ảnh AI)</label>
           <input id="pImage" type="file" accept="image/*" />
         </div>
 
@@ -437,7 +452,7 @@
           <input id="eCondition" type="text" required />
         </div>
         <div class="field">
-          <label for="eAddress">Địa chỉ</label>
+          <label for="eAddress">Địa chỉ (chỉ ghi xã hoặc khu vực)</label>
           <input id="eAddress" type="text" required />
         </div>
         <div class="field">
@@ -458,6 +473,76 @@
           <button type="submit" id="btnSubmitEdit" class="btn-primary">Lưu thay đổi</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Đặt lại mật khẩu (mở từ link trong email) -->
+  <div id="recoveryModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🔑 Đặt mật khẩu mới</h2>
+        <button type="button" id="btnCloseRecovery" class="btn-ghost">✕</button>
+      </div>
+      <div id="recoveryErr" class="err-box"></div>
+      <form id="recoveryForm">
+        <div class="field">
+          <label for="rPass1">Mật khẩu mới (tối thiểu 8 ký tự)</label>
+          <input id="rPass1" type="password" required minlength="8" />
+        </div>
+        <div class="field">
+          <label for="rPass2">Nhập lại mật khẩu mới</label>
+          <input id="rPass2" type="password" required minlength="8" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+          <button type="button" id="btnCancelRecovery" class="btn-ghost">Hủy</button>
+          <button type="submit" id="btnSubmitRecovery" class="btn-primary">Lưu mật khẩu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Thỏa thuận sử dụng & Quyền sử dụng dữ liệu -->
+  <div id="termsModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-head">
+        <h2>📜 Thỏa thuận sử dụng</h2>
+        <button type="button" id="btnCloseTerms" class="btn-ghost">✕</button>
+      </div>
+      <div style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
+        <p style="color:var(--muted); font-size:12px;">Phiên bản nháp 3 (cần nhà trường phê duyệt trước khi công bố)</p>
+
+        <h3 style="font-size:15px; margin:12px 0 6px;">PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
+
+        <p><strong>Điều 1. Đối tượng sử dụng.</strong> Website được tạo ra để học sinh, giáo viên và nhân viên Trường THPT Phước Vĩnh mua bán, cho tặng hoặc trao đổi đồ dùng học tập và đồ cũ. Học sinh dưới 18 tuổi chỉ được đăng ký và sử dụng khi có sự đồng ý của phụ huynh hoặc người giám hộ.</p>
+        <p><strong>Điều 2. Nội dung được phép đăng.</strong> Người dùng chỉ được đăng sản phẩm có nguồn gốc rõ ràng và phù hợp với môi trường giáo dục. Không được đăng hàng giả, hàng nhái, hàng không rõ nguồn gốc, hàng cấm theo quy định pháp luật, vật phẩm có nội dung bạo lực, khiêu dâm, kích động hoặc xúc phạm, và quảng cáo sai sự thật.</p>
+        <p><strong>Điều 3. Mô tả và hình ảnh sản phẩm.</strong> Người bán phải mô tả đúng tình trạng sản phẩm, bao gồm mức độ hao mòn, lỗi (nếu có) và đầy đủ phụ kiện. Ảnh đăng phải là ảnh thật của sản phẩm đang bán. Không sử dụng ảnh do AI tạo ra, ảnh lấy từ mạng hoặc ảnh đã chỉnh sửa làm sai lệch tình trạng sản phẩm để thay cho ảnh thật.</p>
+        <p><strong>Điều 4. Kiểm duyệt bài đăng.</strong> Bài đăng mới và bài đăng đã sửa nội dung sẽ ở trạng thái chờ duyệt. Ban quản trị có quyền duyệt, từ chối hoặc gỡ bài đăng không phù hợp mà không cần báo trước. Bài bị từ chối sẽ không hiển thị công khai.</p>
+        <p><strong>Điều 5. Vai trò của website và nhà trường.</strong> Website chỉ là nơi kết nối người mua và người bán. Nhà trường và ban quản trị không tham gia giao dịch, không kiểm định chất lượng sản phẩm và không chịu trách nhiệm về việc giao nhận, thanh toán hay chất lượng hàng hóa giữa các bên.</p>
+        <p><strong>Điều 6. Thanh toán, đổi trả, hủy giao dịch và giải quyết tranh chấp.</strong></p>
+        <p>• Người dùng tự thỏa thuận hình thức thanh toán. Ban quản trị khuyến khích ưu tiên giao dịch trực tiếp, kiểm tra kỹ tình trạng sản phẩm trước khi thanh toán, và hạn chế chuyển khoản trước để tránh rủi ro lừa đảo.</p>
+        <p>• Các bên tự thỏa thuận về việc đổi trả và hủy giao dịch. Khi hàng không đúng mô tả, người bán không giao hàng hoặc người mua không nhận hàng, các bên cần trao đổi trực tiếp với nhau trước tiên.</p>
+        <p>• Nếu không thống nhất được, người bị ảnh hưởng có thể gửi yêu cầu hỗ trợ đến ban quản trị qua [địa chỉ liên hệ]. Ban quản trị sẽ tiếp nhận, xem xét và hỗ trợ hòa giải trong thời hạn 7 ngày. Quyết định hòa giải của ban quản trị mang tính hỗ trợ, không thay thế quyền khởi kiện của các bên theo quy định pháp luật.</p>
+        <p><strong>Điều 7. Báo cáo bài đăng vi phạm.</strong> Mọi người dùng có quyền báo cáo bài đăng vi phạm bằng nút "Báo cáo" trên từng bài. Ban quản trị sẽ xem xét các báo cáo và xử lý theo Điều 8. Người báo cáo phải nêu rõ lý do và không được báo cáo sai sự thật hoặc lạm dụng chức năng này.</p>
+        <p><strong>Điều 8. Xử lý vi phạm.</strong> Tùy theo mức độ vi phạm, ban quản trị có thể áp dụng một hoặc nhiều biện pháp sau: nhắc nhở; gỡ bài đăng; tạm khóa tài khoản trong thời gian nhất định; xóa vĩnh viễn tài khoản và toàn bộ bài đăng. Trường hợp vi phạm nghiêm trọng hoặc có dấu hiệu vi phạm pháp luật, nhà trường có thể phối hợp với phụ huynh hoặc cơ quan chức năng để xử lý.</p>
+        <p><strong>Điều 9. Trách nhiệm của người dùng.</strong> Người dùng chịu trách nhiệm về nội dung mình đăng và về việc giữ bí mật tài khoản, mật khẩu của mình. Không được mạo danh người khác, không được dùng website để lừa đảo, quấy rối hoặc gây ảnh hưởng đến người dùng khác.</p>
+
+        <h3 style="font-size:15px; margin:12px 0 6px;">PHẦN B. QUYỀN SỬ DỤNG DỮ LIỆU</h3>
+
+        <p><strong>Điều 10. Dữ liệu được thu thập.</strong> Website thu thập các thông tin sau: địa chỉ Gmail đăng ký, tên đăng nhập, tên hiển thị, số điện thoại, nội dung bài đăng, hình ảnh đăng tải, nội dung hỏi đáp và thông tin đăng nhập cơ bản.</p>
+        <p><strong>Điều 11. Mục đích sử dụng dữ liệu.</strong> Dữ liệu chỉ được dùng để đăng nhập và quản lý tài khoản, hiển thị bài đăng, kết nối người mua và người bán, kiểm duyệt nội dung, xử lý báo cáo và tranh chấp, và bảo đảm an toàn cho người dùng.</p>
+        <p><strong>Điều 12. Hiển thị thông tin cá nhân.</strong> Địa chỉ Gmail không được công khai. Số điện thoại chỉ hiển thị cho ban quản trị và Phó Admin khối. Địa chỉ chỉ hiển thị ở cấp xã hoặc khu vực. Người dùng nên sử dụng biệt danh thay cho họ tên đầy đủ khi đăng bài.</p>
+        <p><strong>Điều 13. Chia sẻ dữ liệu.</strong> Website không bán dữ liệu cá nhân và không chia sẻ cho bên thứ ba vì mục đích thương mại. Dữ liệu chỉ được cung cấp khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định pháp luật, hoặc khi nhà trường phối hợp với phụ huynh trong trường hợp cần thiết để bảo vệ học sinh.</p>
+        <p><strong>Điều 14. Quyền của người dùng.</strong> Người dùng có quyền xem và chỉnh sửa thông tin cá nhân của mình trên website; yêu cầu xóa tài khoản và dữ liệu liên quan bằng cách liên hệ ban quản trị qua [địa chỉ liên hệ]. Yêu cầu sẽ được xử lý trong 7 ngày.</p>
+        <p><strong>Điều 15. Bảo mật.</strong> Mật khẩu được mã hóa và không ai, kể cả ban quản trị, có thể xem được. Người dùng không nên chia sẻ mật khẩu cho người khác. Nếu phát hiện truy cập trái phép, người dùng cần báo ngay cho ban quản trị.</p>
+
+        <h3 style="font-size:15px; margin:12px 0 6px;">PHẦN C. HIỆU LỰC</h3>
+
+        <p><strong>Điều 16.</strong> Thỏa thuận này có hiệu lực kể từ khi người dùng đồng ý khi đăng ký tài khoản. Khi có thay đổi nội dung, ban quản trị sẽ thông báo trên website và phiên bản mới sẽ được áp dụng sau khi người dùng xác nhận lại.</p>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button type="button" id="btnCloseTerms2" class="btn-ghost">Đóng</button>
+        <button type="button" id="btnAgreeTerms" class="btn-primary">Tôi đồng ý</button>
+      </div>
     </div>
   </div>
 
@@ -504,6 +589,8 @@
 
     const PUBLIC_ITEM_COLS = "id,user_id,post_type,seller_name,title,condition,address,price,image_url,is_sold,is_pinned,created_at";
     const CART_STORAGE_KEY = "tt_cart_item_ids_v1";
+    const TERMS_VERSION = "draft-v3";
+    const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
     let currentUser = null;
     let currentProfile = null;
@@ -513,6 +600,7 @@
     let commentsByItem = {};
     let activeReplyTarget = {};
     let cartIds = loadCartFromStorage();
+    let recoveryMode = window.location.hash.includes("type=recovery");
 
     const navActions = document.getElementById("navActions");
     const itemsList = document.getElementById("itemsList");
@@ -530,12 +618,16 @@
     const authErr = document.getElementById("authErr");
     const authForm = document.getElementById("authForm");
     const registerFields = document.getElementById("registerFields");
+    const termsRow = document.getElementById("termsRow");
     const btnSubmitAuth = document.getElementById("btnSubmitAuth");
     const toggleAuthText = document.getElementById("toggleAuthText");
     const btnOpenForgot = document.getElementById("btnOpenForgot");
     const forgotBox = document.getElementById("forgotBox");
     const fpEmail = document.getElementById("fpEmail");
     const btnSendReset = document.getElementById("btnSendReset");
+
+    const termsModal = document.getElementById("termsModal");
+    const regAgree = document.getElementById("regAgree");
 
     const postModal = document.getElementById("postModal");
     const postErr = document.getElementById("postErr");
@@ -546,6 +638,11 @@
     const editErr = document.getElementById("editErr");
     const editForm = document.getElementById("editForm");
     const btnSubmitEdit = document.getElementById("btnSubmitEdit");
+
+    const recoveryModal = document.getElementById("recoveryModal");
+    const recoveryErr = document.getElementById("recoveryErr");
+    const recoveryForm = document.getElementById("recoveryForm");
+    const btnSubmitRecovery = document.getElementById("btnSubmitRecovery");
 
     const noticeModal = document.getElementById("noticeModal");
     const noticeErr = document.getElementById("noticeErr");
@@ -754,6 +851,7 @@
       hideBox(authErr);
       forgotBox.classList.remove("show");
       registerFields.style.display = register ? "block" : "none";
+      termsRow.style.display = register ? "flex" : "none";
       btnOpenForgot.style.display = register ? "none" : "inline-block";
       authTitle.textContent = register ? "Đăng ký tài khoản" : "Đăng nhập";
       btnSubmitAuth.textContent = register ? "Đăng ký" : "Đăng nhập";
@@ -816,6 +914,24 @@
       noticeModal.classList.remove("open");
     }
 
+    // ===== Thỏa thuận sử dụng =====
+    function openTerms() {
+      termsModal.classList.add("open");
+    }
+
+    function closeTerms() {
+      termsModal.classList.remove("open");
+    }
+
+    document.getElementById("btnOpenTerms").onclick = openTerms;
+    document.getElementById("btnOpenTerms2").onclick = openTerms;
+    document.getElementById("btnCloseTerms").onclick = closeTerms;
+    document.getElementById("btnCloseTerms2").onclick = closeTerms;
+    document.getElementById("btnAgreeTerms").onclick = () => {
+      regAgree.checked = true;
+      closeTerms();
+    };
+
     document.getElementById("btnCloseCart").onclick = closeCartModal;
     document.getElementById("btnDoneCart").onclick = closeCartModal;
     document.getElementById("btnClearCart").onclick = clearCart;
@@ -851,34 +967,68 @@
       alert("Đã gửi link đặt lại mật khẩu tới " + email + ". Hãy kiểm tra hộp thư (cả mục Spam).");
     };
 
+    // ===== Đăng nhập / Đăng ký =====
     authForm.onsubmit = async (e) => {
       e.preventDefault();
       hideBox(authErr);
       const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const password = document.getElementById("authPass").value;
+      const username = document.getElementById("authUsername").value.trim().toLowerCase();
       btnSubmitAuth.disabled = true;
 
-      if (isRegisterMode) {
-        const displayName = document.getElementById("regName").value.trim();
-        const phone = document.getElementById("regPhone").value.trim();
-        if (!displayName || !phone) {
-          btnSubmitAuth.disabled = false;
-          return showBox(authErr, "Vui lòng nhập đầy đủ Tên hiển thị và Số điện thoại.");
+      try {
+        if (!USERNAME_RE.test(username)) {
+          throw new Error("Tên đăng nhập 3–20 ký tự, chỉ gồm chữ thường, số và dấu gạch dưới.");
         }
-        const { error } = await sb.auth.signUp({
-          email,
-          password,
-          options: { data: { name: displayName, phone } }
-        });
+
+        if (isRegisterMode) {
+          const displayName = document.getElementById("regName").value.trim();
+          const phone = document.getElementById("regPhone").value.trim();
+          if (!displayName || !phone) throw new Error("Vui lòng nhập đầy đủ Tên hiển thị và Số điện thoại.");
+          if (!regAgree.checked) throw new Error("Bạn cần đồng ý Thỏa thuận sử dụng và Quyền sử dụng dữ liệu để đăng ký.");
+
+          const { data: available, error: chkErr } = await sb.rpc("tt_username_available", { p_username: username });
+          if (chkErr) throw new Error("Không kiểm tra được tên đăng nhập: " + chkErr.message);
+          if (!available) throw new Error("Tên đăng nhập này đã có người dùng. Hãy chọn tên khác.");
+
+          const { error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                name: displayName,
+                phone,
+                username,
+                terms_version: TERMS_VERSION,
+                terms_accepted_at: new Date().toISOString()
+              }
+            }
+          });
+          if (error) throw new Error(error.message);
+
+          alert("Đăng ký thành công! Hãy kiểm tra email (nếu bật xác nhận) rồi đăng nhập.");
+          openAuthModal(false);
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw new Error("Sai Gmail hoặc mật khẩu.");
+
+          // Tên đăng nhập phải khớp với tài khoản. Tài khoản cũ chưa có tên thì bỏ qua bước này.
+          const { data: profile } = await sb
+            .from("tt_profiles")
+            .select("username")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+          if (profile?.username && profile.username !== username) {
+            await sb.auth.signOut();
+            throw new Error("Tên đăng nhập không khớp với tài khoản này.");
+          }
+          closeAuthModal();
+        }
+      } catch (err) {
+        showBox(authErr, err.message);
+      } finally {
         btnSubmitAuth.disabled = false;
-        if (error) return showBox(authErr, error.message);
-        alert("Đăng ký thành công! Hãy kiểm tra email (nếu bật xác nhận) rồi đăng nhập.");
-        openAuthModal(false);
-      } else {
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        btnSubmitAuth.disabled = false;
-        if (error) return showBox(authErr, "Sai email hoặc mật khẩu.");
-        closeAuthModal();
       }
     };
 
@@ -1560,26 +1710,18 @@
     searchInput.oninput = renderItems;
     filterStatus.onchange = renderItems;
 
-    sb.auth.onAuthStateChange(async (event, session) => {
-      currentUser = session?.user || null;
-      await loadProfile(currentUser);
-      await loadProfilesMap();
-      renderNav();
-      await loadStaffPanel();
-      await loadItems();
+    // ===== Đặt lại mật khẩu từ link trong email =====
+    function openRecoveryModal() {
+      hideBox(recoveryErr);
+      recoveryForm.reset();
+      recoveryModal.classList.add("open");
+    }
 
-      if (event === "PASSWORD_RECOVERY") {
-        const newPass = prompt("Nhập mật khẩu mới (tối thiểu 8 ký tự):");
-        if (!newPass || newPass.length < 8) {
-          alert("Mật khẩu mới cần ít nhất 8 ký tự.");
-          return;
-        }
-        const { error } = await sb.auth.updateUser({ password: newPass });
-        alert(error ? "Đổi mật khẩu lỗi: " + error.message : "Đổi mật khẩu thành công!");
-      }
-    });
+    function closeRecoveryModal() {
+      recoveryModal.classList.remove("open");
+    }
 
-    (async function init() {
+    async function refreshAuthState() {
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       await loadProfile(currentUser);
@@ -1587,6 +1729,58 @@
       renderNav();
       await loadStaffPanel();
       await loadItems();
+    }
+
+    // Hủy: đăng xuất phiên tạm từ link, chưa đổi mật khẩu thì không cho vào tài khoản
+    async function cancelRecovery() {
+      recoveryMode = false;
+      closeRecoveryModal();
+      history.replaceState(null, "", window.location.pathname);
+      await sb.auth.signOut();
+      await refreshAuthState();
+    }
+
+    document.getElementById("btnCloseRecovery").onclick = cancelRecovery;
+    document.getElementById("btnCancelRecovery").onclick = cancelRecovery;
+
+    recoveryForm.onsubmit = async (e) => {
+      e.preventDefault();
+      hideBox(recoveryErr);
+      const p1 = document.getElementById("rPass1").value;
+      const p2 = document.getElementById("rPass2").value;
+      if (p1.length < 8) return showBox(recoveryErr, "Mật khẩu cần ít nhất 8 ký tự.");
+      if (p1 !== p2) return showBox(recoveryErr, "Hai mật khẩu không khớp.");
+
+      btnSubmitRecovery.disabled = true;
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      btnSubmitRecovery.disabled = false;
+      if (error) return showBox(recoveryErr, "Đổi mật khẩu lỗi: " + error.message);
+
+      recoveryMode = false;
+      closeRecoveryModal();
+      history.replaceState(null, "", window.location.pathname);
+      await refreshAuthState();
+      alert("Đổi mật khẩu thành công! Bạn đã được đăng nhập.");
+    };
+
+    sb.auth.onAuthStateChange(async (event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        recoveryMode = true;
+        openRecoveryModal();
+        return;
+      }
+      // Đang đặt lại mật khẩu thì chưa tải trạng thái đăng nhập
+      if (recoveryMode) return;
+      await refreshAuthState();
+    });
+
+    (async function init() {
+      if (recoveryMode) {
+        await loadItems();
+        openRecoveryModal();
+        return;
+      }
+      await refreshAuthState();
     })();
   </script>
 </body>
