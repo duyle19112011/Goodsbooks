@@ -291,6 +291,7 @@
         <option value="gift">🎁 Quà tặng</option>
         <option value="sale">🛒 Mua bán</option>
         <option value="sold">📦 Đã bán</option>
+        <option value="mine">👤 Bài của tôi</option>
       </select>
     </div>
 
@@ -414,7 +415,7 @@
       <form id="postForm">
         <div class="field">
           <label for="pSellerName">Tên người bán (tên hiển thị hoặc biệt danh)</label>
-          <input id="pSellerName" type="text" required placeholder="Ví dụ: Cyber Cố Đô" />
+          <input id="pSellerName" type="text" required placeholder="Ví dụ: Hello Kitty" />
         </div>
         <div class="field">
           <label for="pTitle">Tên vật phẩm</label>
@@ -1061,7 +1062,7 @@
           const { error } = await sb.auth.signUp({
             email,
             password,
-            options: {emailRedirectTo: "https://duyle19112011.github.io/Goodsbooks/",
+            options: {
               data: {
                 name: displayName,
                 full_name: fullName,
@@ -1366,6 +1367,21 @@
         </div>
       `;
     }
+
+    window.setStatus = async (id, nextStatus) => {
+      if (!isStaff(currentProfile)) return alert("Chỉ Admin hoặc Phó Admin mới được duyệt bài.");
+      const label = nextStatus === "approved" ? "duyệt" : "từ chối";
+      if (!confirm(`Xác nhận ${label} bài này?`)) return;
+      const { data, error } = await sb
+        .from("tt_items")
+        .update({ status: nextStatus })
+        .eq("id", id)
+        .select("id");
+      if (error) return alert("Lỗi cập nhật trạng thái: " + error.message);
+      // RLS từ chối (ví dụ Phó Admin duyệt bài khối khác) thì không báo lỗi
+      if (!data || !data.length) return alert("Bạn không có quyền duyệt bài này.");
+      await loadItems();
+    };
 
     window.togglePin = async (id, nextPinned) => {
       if (!isStaff(currentProfile)) return alert("Chỉ Admin hoặc Phó Admin mới có quyền ghim bài.");
@@ -1698,6 +1714,7 @@
         if (status === "gift" && (!isFreeGift || it.is_sold)) return false;
         if (status === "sale" && (!isPaidSale || it.is_sold)) return false;
         if (status === "sold" && (isNotice || !it.is_sold)) return false;
+        if (status === "mine" && (!currentUser || it.user_id !== currentUser.id)) return false;
 
         if (!q) return true;
         const hay = `${it.title} ${it.seller_name} ${it.condition}`.toLowerCase();
@@ -1736,7 +1753,9 @@
         const canSeePending = currentUser && (currentUser.id === it.user_id || staff);
         const pendingBadge = (it.status === "pending" && canSeePending)
           ? `<span class="pill-wait">⏳ Chờ duyệt</span>`
-          : "";
+          : (it.status === "rejected" && canSeePending)
+            ? `<span class="status-pill">❌ Bị từ chối</span>`
+            : "";
 
         const badgesHtml = (isPinned || isNotice || (!isNotice && it.is_sold) || pendingBadge)
           ? `<div class="badges">
@@ -1773,6 +1792,8 @@
 
         const actionsHtml = (staff || canManageOwner || canDel || canEdit)
           ? `<div class="card-actions">
+              ${staff && !isNotice && it.status === "pending" ? `<button type="button" class="btn-success" onclick="setStatus('${it.id}', 'approved')">✅ Duyệt</button><button type="button" class="btn-danger" onclick="setStatus('${it.id}', 'rejected')">❌ Từ chối</button>` : ""}
+              ${staff && !isNotice && it.status === "rejected" ? `<button type="button" class="btn-success" onclick="setStatus('${it.id}', 'approved')">✅ Duyệt lại</button>` : ""}
               ${staff ? `
                 <button type="button" class="btn-amber" onclick="togglePin('${it.id}', ${!isPinned})">
                   ${isPinned ? "Bỏ ghim" : "Ghim bài"}
