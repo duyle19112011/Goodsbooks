@@ -173,7 +173,7 @@
       display: flex; flex-direction: column; gap: 6px;
       max-height: 260px; overflow-y: auto; padding-right: 2px;
     }
-    .qa-thread { display: flex; flex-direction: column; gap: 4px; }
+    .qa-thread { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
     .qa-item {
       background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px;
       padding: 7px 10px; font-size: 13px;
@@ -284,7 +284,7 @@
       <p>Đăng món đồ bạn muốn bán, cho hoặc trao đổi</p>
     </section>
     <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Tìm theo tên vật phẩm, thông báo, người đăng, địa chỉ..." />
+      <input id="searchInput" type="search" placeholder="Tìm theo tên vật phẩm, thông báo, người đăng..." />
       <select id="filterStatus">
         <option value="all">Tất cả bài đăng</option>
         <option value="notice">📢 Thông báo</option>
@@ -539,7 +539,7 @@
         <button type="button" id="btnCloseTerms" class="btn-ghost">✕</button>
       </div>
       <div class="terms-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
-        <p style="color:var(--muted); font-size:12px;">Phiên bản nháp 4 (cần nhà trường phê duyệt trước khi công bố)</p>
+        <p style="color:var(--muted); font-size:12px;">Phiên bản nháp 5 (cần nhà trường phê duyệt trước khi công bố)</p>
 
         <h3>PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
 
@@ -559,29 +559,30 @@
         <p>Người dùng tự thỏa thuận hình thức thanh toán. Ban quản trị khuyến khích ưu tiên giao dịch trực tiếp (kiểm tra kỹ tình trạng sản phẩm trước khi thanh toán) và hạn chế chuyển khoản trước để tránh rủi ro lừa đảo.</p>
 
         <p><strong>Điều 7. Đổi trả, hủy giao dịch và giải quyết tranh chấp.</strong> Các bên tự thỏa thuận về việc đổi trả và hủy giao dịch. Khi hàng không đúng mô tả, người bán không giao hàng hoặc người mua không nhận hàng, các bên cần trao đổi trực tiếp với nhau trước tiên.</p>
-        <p>Nếu không thống nhất được, người bị ảnh hưởng có thể gửi yêu cầu hỗ trợ đến ban quản trị qua kênh liên hệ ở cuối văn bản. Ban quản trị sẽ tiếp nhận, xem xét và hỗ trợ hòa giải trong thời hạn 7 ngày làm việc. Quyết định hòa giải của ban quản trị mang tính hỗ trợ, không thay thế quyền khởi kiện của các bên theo quy định pháp luật.</p>
+        <p>Nếu không thống nhất được, người bị ảnh hưởng có thể gửi yêu cầu hỗ trợ đến ban quản trị qua kênh liên hệ ở Phần D. Ban quản trị sẽ tiếp nhận, xem xét và hỗ trợ hòa giải trong thời hạn 7 ngày làm việc. Quyết định hòa giải của ban quản trị mang tính hỗ trợ, không thay thế quyền khởi kiện của các bên theo quy định pháp luật.</p>
 
         <p><strong>Điều 8. Báo cáo bài đăng vi phạm.</strong> Mọi người dùng có quyền báo cáo bài đăng vi phạm bằng nút "Báo cáo" trên từng bài. Ban quản trị sẽ xem xét các báo cáo và xử lý theo Điều 9. Người báo cáo phải nêu rõ lý do và không được báo cáo sai sự thật hoặc lạm dụng chức năng này.</p>
 
         <p><strong>Điều 9. Xử lý vi phạm.</strong> Tùy theo mức độ vi phạm, ban quản trị có thể áp dụng một hoặc nhiều biện pháp sau: nhắc nhở; gỡ bài đăng; tạm khóa tài khoản trong thời gian nhất định; xóa vĩnh viễn tài khoản và toàn bộ bài đăng. Trường hợp vi phạm nghiêm trọng hoặc có dấu hiệu vi phạm pháp luật, nhà trường có thể phối hợp với phụ huynh hoặc cơ quan chức năng để xử lý.</p>
 
-        <p><strong>Điều 10. Trách nhiệm của người dùng.</strong> Người dùng chịu trách nhiệm về nội dung mình đăng và về việc giữ bí mật tài khoản, mật khẩu của mình. Không được mạo danh người khác, không được dùng website để lừa đảo, quấy rối hoặc gây ảnh hưởng đến người dùng khác.</p>
+        <p><strong>Điều 10. Trách nhiệm của người dùng.</strong> Người dùng chịu trách nhiệm về nội dung mình đăng, nội dung trao đổi trong phần liên hệ riêng và về việc giữ bí mật tài khoản, mật khẩu của mình. Không được mạo danh người khác, không được dùng website để lừa đảo, quấy rối hoặc gây ảnh hưởng đến người dùng khác.</p>
 
         <h3>PHẦN B. QUYỀN SỬ DỤNG DỮ LIỆU</h3>
 
-        <p><strong>Điều 11. Dữ liệu được thu thập.</strong> Website thu thập các thông tin sau: địa chỉ Gmail đăng ký, họ và tên, tên hiển thị, tên đăng ký, số điện thoại, nội dung bài đăng, hình ảnh đăng tải, nội dung hỏi đáp và thông tin đăng nhập cơ bản khác.</p>
+        <p><strong>Điều 11. Dữ liệu được thu thập.</strong> Website thu thập các thông tin sau: địa chỉ Gmail đăng ký, họ và tên, tên hiển thị, tên đăng ký, số điện thoại, địa chỉ ghi trong bài đăng, nội dung bài đăng, hình ảnh đăng tải, nội dung hỏi đáp, nội dung trao đổi trong phần liên hệ riêng và thông tin đăng nhập cơ bản khác.</p>
 
         <p><strong>Điều 12. Quyền sở hữu trí tuệ và sử dụng hình ảnh bài đăng.</strong> Người đăng bài cam kết hình ảnh và nội dung sản phẩm là do mình tự chụp, tự biên soạn hoặc có quyền sử dụng hợp pháp, không sao chép trái phép hay vi phạm bản quyền của bất kỳ cá nhân, tổ chức nào.</p>
         <p>Khi đăng tải nội dung lên website, người dùng đồng ý cấp cho ban quản trị quyền lưu trữ, hiển thị và sử dụng hình ảnh, thông tin sản phẩm đó trên hệ thống để phục vụ mục đích vận hành, kiểm duyệt và quảng bá hoạt động trao đổi đồ dùng trong nội bộ nhà trường.</p>
 
-        <p><strong>Điều 13. Mục đích sử dụng dữ liệu.</strong> Dữ liệu chỉ được dùng để đăng nhập và quản lý tài khoản, hiển thị bài đăng, kết nối người mua và người bán, kiểm duyệt nội dung, xử lý báo cáo và tranh chấp, và bảo đảm an toàn cho người dùng.</p>
+        <p><strong>Điều 13. Mục đích sử dụng dữ liệu và lưu trữ tin nhắn.</strong> Dữ liệu chỉ được dùng để đăng nhập và quản lý tài khoản, hiển thị bài đăng, kết nối người mua và người bán, kiểm duyệt nội dung, xử lý báo cáo và tranh chấp, và bảo đảm an toàn cho người dùng.</p>
+        <p>Nội dung trao đổi trong phần liên hệ riêng được lưu trữ tự động trên hệ thống. Ban quản trị không đọc được nội dung này trong quá trình vận hành website. Nội dung chỉ được truy xuất khi nhà trường có yêu cầu chính thức bằng văn bản để phục vụ việc điều tra, giải quyết vụ việc phát sinh, và việc truy xuất được ghi nhận.</p>
 
-        <p><strong>Điều 14. Hiển thị thông tin cá nhân.</strong> Họ tên thật và địa chỉ Gmail không được công khai. Số điện thoại và thông tin liên hệ khác chỉ được hiển thị theo quy định cụ thể của nhà trường. Người dùng nên sử dụng biệt danh (tên hiển thị) thay cho họ tên đầy đủ khi đăng bài.</p>
+        <p><strong>Điều 14. Hiển thị thông tin cá nhân.</strong> Họ tên thật và địa chỉ Gmail không được công khai. Số điện thoại và địa chỉ ghi trong bài đăng chỉ được hiển thị cho ban quản trị và Phó Admin của khối; chủ bài được xem thông tin của chính mình khi chỉnh sửa bài. Người dùng nên sử dụng biệt danh (tên hiển thị) thay cho họ tên đầy đủ khi đăng bài.</p>
 
         <p><strong>Điều 15. Chia sẻ dữ liệu.</strong> Website không bán dữ liệu cá nhân và không chia sẻ cho bên thứ ba vì mục đích thương mại. Dữ liệu chỉ được cung cấp khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định pháp luật, hoặc khi nhà trường phối hợp với phụ huynh trong trường hợp cần thiết để bảo vệ học sinh.</p>
 
-        <p><strong>Điều 16. Quyền của người dùng.</strong> Người dùng có quyền xem và chỉnh sửa thông tin cá nhân của mình trên website; yêu cầu xóa tài khoản và dữ liệu liên quan bằng cách liên hệ ban quản trị qua kênh liên hệ ở cuối văn bản. Yêu cầu sẽ được xử lý trong 7 ngày làm việc.</p>
-        <p>Khi người dùng yêu cầu xóa tài khoản (hoặc khi học sinh đã tốt nghiệp ra trường, giáo viên/nhân viên chuyển công tác), toàn bộ thông tin cá nhân sẽ được xóa hoặc ẩn danh. Tuy nhiên, các dữ liệu liên quan đến lịch sử giao dịch, khiếu nại hoặc báo cáo vi phạm (nếu có) sẽ được lưu giữ tối đa 6 tháng kể từ thời điểm xóa tài khoản để phục vụ giải quyết tranh chấp phát sinh, sau đó sẽ bị xóa vĩnh viễn.</p>
+        <p><strong>Điều 16. Quyền của người dùng.</strong> Người dùng có quyền xem và chỉnh sửa thông tin cá nhân của mình trên website; yêu cầu xóa tài khoản và dữ liệu liên quan bằng cách liên hệ ban quản trị qua kênh liên hệ ở Phần D. Yêu cầu sẽ được xử lý trong 7 ngày làm việc.</p>
+        <p>Khi người dùng yêu cầu xóa tài khoản (hoặc khi học sinh đã tốt nghiệp ra trường, giáo viên/nhân viên chuyển công tác), toàn bộ thông tin cá nhân sẽ được xóa hoặc ẩn danh. Tuy nhiên, các dữ liệu liên quan đến lịch sử giao dịch, khiếu nại, báo cáo vi phạm và nội dung trao đổi trong phần liên hệ riêng (nếu có) sẽ được lưu giữ tối đa 6 tháng kể từ thời điểm xóa tài khoản để phục vụ giải quyết tranh chấp phát sinh, sau đó sẽ bị xóa vĩnh viễn.</p>
 
         <p><strong>Điều 17. Bảo mật.</strong> Mật khẩu được mã hóa để không ai, kể cả ban quản trị, có thể xem được. Người dùng không nên chia sẻ mật khẩu cho người khác. Nếu phát hiện truy cập trái phép, người dùng cần báo ngay cho ban quản trị.</p>
 
@@ -591,7 +592,8 @@
 
         <h3>PHẦN D. KÊNH LIÊN HỆ</h3>
 
-        <p>Ban quản trị: supporteduswap@gmail.com</p>
+        <p>Gmail: supporteduswap@gmail.com</p>
+        <p>Fanpage: https://www.facebook.com/profile.php?id=61594009964864</p>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
         <button type="button" id="btnCloseTerms2" class="btn-ghost">Đóng</button>
@@ -641,18 +643,21 @@
     const SUPABASE_KEY = "sb_publishable_QjN1z2ZHccsBbrgnWINklg_nca4uWGU";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const PUBLIC_ITEM_COLS = "id,user_id,post_type,seller_name,title,condition,address,price,image_url,is_sold,is_pinned,created_at";
+    // Chỉ các cột công khai. SĐT và địa chỉ không nằm trong danh sách này.
+    const PUBLIC_ITEM_COLS = "id,user_id,post_type,seller_name,title,condition,price,image_url,is_sold,is_pinned,created_at,status,rights_confirmed";
     const CART_STORAGE_KEY = "tt_cart_item_ids_v1";
-    const TERMS_VERSION = "draft-v4";
+    const TERMS_VERSION = "draft-v5";
     const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 
     let currentUser = null;
     let currentProfile = null;
-    let profilesById = {};
     let isRegisterMode = false;
     let allItems = [];
     let commentsByItem = {};
     let activeReplyTarget = {};
+    let contactsByItem = {};
+    let threadsByItem = {};
+    let messagesByThread = {};
     let cartIds = loadCartFromStorage();
     let recoveryMode = window.location.hash.includes("type=recovery");
 
@@ -787,16 +792,15 @@
 
       cartItemsContainer.innerHTML = selectedItems.map((it) => {
         const p = formatPrice(it.price);
-        const phoneText = ("phone" in it && it.phone)
-          ? escapeHtml(it.phone)
-          : "Đăng nhập để xem SĐT";
+        const c = contactsByItem[String(it.id)];
+        const phoneText = c ? escapeHtml(c.phone || "—") : "Chỉ quản trị và chủ bài xem được";
         return `
           <div class="cart-row">
             <div style="min-width:0;">
               <div style="font-weight:700; font-size:14px;">${escapeHtml(it.title)}</div>
               <div class="meta" style="color:${p.free ? "#93c5fd" : "#34d399"}; font-weight:600;">${escapeHtml(p.text)}</div>
               <div class="meta"><strong>Người bán:</strong> ${escapeHtml(it.seller_name)}</div>
-              <div class="meta"><strong>SĐT:</strong> ${phoneText}</div>
+              <div class="meta"><strong>Liên hệ:</strong> Nhắn riêng trong bài đăng</div>
             </div>
             <div class="cart-row-actions">
               <button
@@ -943,12 +947,13 @@
       if (!currentUser) return openAuthModal(false);
       const it = allItems.find((x) => String(x.id) === String(id));
       if (!it) return alert("Không tìm thấy bài đăng này (có thể đã bị xóa).");
+      const c = contactsByItem[String(it.id)] || {};
       hideBox(editErr);
       document.getElementById("eId").value = it.id;
       document.getElementById("eTitle").value = it.title || "";
       document.getElementById("eCondition").value = it.condition || "";
-      document.getElementById("eAddress").value = it.address || "";
-      document.getElementById("ePhone").value = ("phone" in it) ? (it.phone || "") : "";
+      document.getElementById("eAddress").value = c.address || "";
+      document.getElementById("ePhone").value = c.phone || "";
       document.getElementById("ePrice").value = Number(it.price || 0);
       document.getElementById("eImage").value = "";
       eRights.checked = false;
@@ -1206,7 +1211,7 @@
           payload.rights_confirmed = true;
         }
 
-        const { data, error } = await sb.from("tt_items").update(payload).eq("id", id).select();
+        const { data, error } = await sb.from("tt_items").update(payload).eq("id", id).select("id");
         if (error) throw new Error("Lỗi sửa bài: " + error.message);
         // RLS từ chối thì không báo lỗi mà trả về mảng rỗng
         if (!data || !data.length) throw new Error("Bạn không có quyền sửa bài này.");
@@ -1261,6 +1266,106 @@
         btnSubmitNotice.disabled = false;
       }
     };
+
+    // ===== Liên hệ riêng theo từng bài =====
+    window.sendPrivate = async (event, itemId, threadId, inputId) => {
+      event.preventDefault();
+      if (!currentUser) return openAuthModal(false);
+
+      const input = document.getElementById(inputId);
+      const content = (input?.value || "").trim();
+      if (!content) return;
+
+      let tid = threadId;
+      if (!tid) {
+        const { data: t, error: tErr } = await sb
+          .from("tt_threads")
+          .insert({ item_id: itemId, buyer_id: currentUser.id })
+          .select("id")
+          .single();
+        if (tErr) {
+          // Đã có cuộc trò chuyện từ trước: tải lại để lấy đúng
+          await loadPrivateChats();
+          return alert("Không mở được cuộc trò chuyện: " + tErr.message);
+        }
+        tid = t.id;
+      }
+
+      const { error } = await sb
+        .from("tt_messages")
+        .insert({ thread_id: tid, sender_id: currentUser.id, content });
+      if (error) return alert("Lỗi gửi tin nhắn: " + error.message);
+
+      input.value = "";
+      await loadPrivateChats();
+    };
+
+    function bubbleHtml(m) {
+      const mine = currentUser && m.sender_id === currentUser.id;
+      const time = new Date(m.created_at).toLocaleString("vi-VN");
+      return `
+        <div class="qa-item ${mine ? "reply" : ""}">
+          <div class="qa-top">
+            <span class="qa-author">${mine ? "Bạn" : "Người kia"}</span>
+            <span class="meta">${escapeHtml(time)}</span>
+          </div>
+          <div>${escapeHtml(m.content)}</div>
+        </div>
+      `;
+    }
+
+    function renderPrivateChat(it) {
+      if (it.post_type === "notice") return "";
+
+      if (!currentUser) {
+        return `<button type="button" class="link-btn" style="text-align:left; font-size:12px;" onclick="openAuthModal(false)">🔒 Đăng nhập để liên hệ riêng với người bán</button>`;
+      }
+
+      const threads = threadsByItem[String(it.id)] || [];
+
+      // Chủ bài: xem và trả lời mọi cuộc trò chuyện của bài mình
+      if (currentUser.id === it.user_id) {
+        if (!threads.length) {
+          return `<div class="qa-box"><div class="qa-head">🔒 Liên hệ riêng</div><div class="meta">Chưa có ai liên hệ riêng cho bài này.</div></div>`;
+        }
+        return `
+          <div class="qa-box">
+            <div class="qa-head">🔒 Liên hệ riêng (${threads.length} người)</div>
+            ${threads.map((t) => {
+              const msgs = messagesByThread[t.id] || [];
+              const inputId = `pm_${t.id}`;
+              return `
+                <div class="qa-thread">
+                  ${msgs.map(bubbleHtml).join("")}
+                  <form class="qa-form" onsubmit="sendPrivate(event, '${it.id}', '${t.id}', '${inputId}')">
+                    <input id="${inputId}" type="text" required maxlength="1000" placeholder="Trả lời người mua..." />
+                    <button type="submit" class="btn-primary">Gửi</button>
+                  </form>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      // Người mua: chỉ thấy cuộc trò chuyện của chính mình
+      const mine = threads.find((t) => t.buyer_id === currentUser.id);
+      const msgs = mine ? (messagesByThread[mine.id] || []) : [];
+      const inputId = `pm_new_${it.id}`;
+      const threadArg = mine ? `'${mine.id}'` : "null";
+      return `
+        <div class="qa-box">
+          <div class="qa-head">🔒 Liên hệ riêng với người bán</div>
+          <div class="qa-thread">
+            ${msgs.map(bubbleHtml).join("")}
+            <form class="qa-form" onsubmit="sendPrivate(event, '${it.id}', ${threadArg}, '${inputId}')">
+              <input id="${inputId}" type="text" required maxlength="1000" placeholder="Nhắn riêng với người bán..." />
+              <button type="submit" class="btn-primary">Gửi</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
 
     window.togglePin = async (id, nextPinned) => {
       if (!isStaff(currentProfile)) return alert("Chỉ Admin hoặc Phó Admin mới có quyền ghim bài.");
@@ -1322,7 +1427,7 @@
     window.deleteItem = async (id) => {
       if (!confirm("Xóa bài đăng này?")) return;
       // RLS từ chối thì không báo lỗi mà trả về mảng rỗng, nên phải kiểm tra data
-      const { data, error } = await sb.from("tt_items").delete().eq("id", id).select();
+      const { data, error } = await sb.from("tt_items").delete().eq("id", id).select("id");
       if (error) return alert("Lỗi xóa bài: " + error.message);
       if (!data || !data.length) return alert("Bạn không có quyền xóa bài này.");
       cartIds = cartIds.filter((x) => x !== String(id));
@@ -1558,7 +1663,7 @@
               type="text"
               required
               maxlength="300"
-              placeholder="${selectedTarget ? `Trả lời ${escapeHtml(selectedTarget.author_name)}...` : "Hỏi hoặc bình luận..."}"
+              placeholder="${selectedTarget ? `Trả lời ${escapeHtml(selectedTarget.author_name)}...` : "Hỏi công khai dưới bài..."}"
             />
             <button type="submit" class="btn-primary">Gửi</button>
           </form>
@@ -1567,7 +1672,7 @@
 
       return `
         <div class="qa-box">
-          <div class="qa-head">💬 Hỏi đáp (${list.length})</div>
+          <div class="qa-head">💬 Hỏi đáp công khai (${list.length})</div>
           <div class="qa-list">${listHtml}</div>
           ${formHtml}
         </div>
@@ -1595,7 +1700,7 @@
         if (status === "sold" && (isNotice || !it.is_sold)) return false;
 
         if (!q) return true;
-        const hay = `${it.title} ${it.seller_name} ${it.condition} ${it.address} ${it.phone || ""}`.toLowerCase();
+        const hay = `${it.title} ${it.seller_name} ${it.condition}`.toLowerCase();
         return hay.includes(q);
       });
 
@@ -1642,6 +1747,10 @@
             </div>`
           : "";
 
+        // SĐT và địa chỉ: chỉ quản trị và chủ bài nhận được từ tt_get_contacts
+        const contact = contactsByItem[String(it.id)];
+        const hiddenText = "Chỉ quản trị và chủ bài xem được";
+
         let bodyInfoHtml = "";
         if (isNotice) {
           bodyInfoHtml = `
@@ -1652,16 +1761,13 @@
           `;
         } else {
           const p = formatPrice(it.price);
-          const phoneText = ("phone" in it)
-            ? escapeHtml(it.phone)
-            : "Đăng nhập để xem SĐT";
           bodyInfoHtml = `
             <div class="price ${p.free ? "free" : ""}">${escapeHtml(p.text)}</div>
             <h3 class="title">${escapeHtml(it.title)}</h3>
             <div class="meta"><strong>Tình trạng:</strong> ${escapeHtml(it.condition)}</div>
             <div class="meta"><strong>Người bán:</strong> ${escapeHtml(it.seller_name)}</div>
-            <div class="meta"><strong>SĐT:</strong> ${phoneText}</div>
-            <div class="meta"><strong>Địa chỉ:</strong> ${escapeHtml(it.address)}</div>
+            <div class="meta"><strong>SĐT:</strong> ${contact ? escapeHtml(contact.phone || "—") : hiddenText}</div>
+            <div class="meta"><strong>Địa chỉ:</strong> ${contact ? escapeHtml(contact.address || "—") : hiddenText}</div>
           `;
         }
 
@@ -1705,27 +1811,12 @@
               ${badgesHtml}
               ${bodyInfoHtml}
               ${actionsHtml}
+              ${renderPrivateChat(it)}
               ${renderCommentsHtml(it)}
             </div>
           </article>
         `;
       }).join("");
-    }
-
-    async function loadProfilesMap() {
-      const { data, error } = await sb.from("tt_profiles").select("*");
-      if (error || !data) {
-        profilesById = {};
-        return;
-      }
-      const map = {};
-      for (const p of data) {
-        map[p.id] = p;
-      }
-      profilesById = map;
-      if (currentUser && map[currentUser.id]) {
-        currentProfile = map[currentUser.id];
-      }
     }
 
     async function loadProfile(user) {
@@ -1755,11 +1846,65 @@
       renderItems();
     }
 
+    // Lấy SĐT và địa chỉ cho những bài mình được xem (quản trị hoặc chủ bài)
+    async function loadContacts() {
+      if (!currentUser) {
+        contactsByItem = {};
+        return;
+      }
+      const { data, error } = await sb.rpc("tt_get_contacts");
+      if (error || !data) {
+        contactsByItem = {};
+        return;
+      }
+      const map = {};
+      for (const row of data) map[String(row.item_id)] = row;
+      contactsByItem = map;
+    }
+
+    // Tải các cuộc trò chuyện riêng mà mình tham gia (RLS chỉ trả về đúng phần của mình)
+    async function loadPrivateChats() {
+      if (!currentUser) {
+        threadsByItem = {};
+        messagesByThread = {};
+        renderItems();
+        return;
+      }
+      const { data: threads } = await sb.from("tt_threads").select("*");
+      const byItem = {};
+      const ids = [];
+      for (const t of threads || []) {
+        const key = String(t.item_id);
+        if (!byItem[key]) byItem[key] = [];
+        byItem[key].push(t);
+        ids.push(t.id);
+      }
+
+      let msgs = [];
+      if (ids.length) {
+        const { data } = await sb
+          .from("tt_messages")
+          .select("*")
+          .in("thread_id", ids)
+          .order("created_at", { ascending: true });
+        msgs = data || [];
+      }
+
+      const byThread = {};
+      for (const m of msgs) {
+        if (!byThread[m.thread_id]) byThread[m.thread_id] = [];
+        byThread[m.thread_id].push(m);
+      }
+
+      threadsByItem = byItem;
+      messagesByThread = byThread;
+      renderItems();
+    }
+
     async function loadItems() {
-      const cols = currentUser ? "*" : PUBLIC_ITEM_COLS;
       const { data, error } = await sb
         .from("tt_items")
-        .select(cols)
+        .select(PUBLIC_ITEM_COLS)
         .order("created_at", { ascending: false });
       if (error) {
         itemsList.innerHTML = `<div class="empty">Không tải được danh sách bài: ${escapeHtml(error.message)}</div>`;
@@ -1776,9 +1921,10 @@
         updateCartButtonLabel();
       }
 
-      if (cartModal.classList.contains("open")) renderCartModal();
-      renderItems();
+      await loadContacts();
+      await loadPrivateChats();
       await loadComments();
+      if (cartModal.classList.contains("open")) renderCartModal();
     }
 
     searchInput.oninput = renderItems;
@@ -1799,7 +1945,6 @@
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       await loadProfile(currentUser);
-      await loadProfilesMap();
       renderNav();
       await loadStaffPanel();
       await loadItems();
