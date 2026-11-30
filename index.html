@@ -343,7 +343,7 @@
             <input id="regFullName" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
           </div>
           <div class="field">
-            <label for="regPhone">Số điện thoại</label>
+            <label for="regPhone">Số điện thoại (không công khai)</label>
             <input id="regPhone" type="tel" placeholder="Ví dụ: 0912345677" />
           </div>
         </div>
@@ -354,7 +354,7 @@
         </div>
 
         <div class="field">
-          <label for="authUsername">Tên đăng nhập (3–20 ký tự, chữ thường, không dấu, số, gạch dưới)</label>
+          <label for="authUsername">Tên đăng nhập (3–20 ký tự, không dấu, không viết hoa, "_" thanh cho phím cách)</label>
           <input id="authUsername" type="text" required minlength="3" maxlength="20"
                  placeholder="Ví dụ: nguyen_van_a" autocomplete="username" />
         </div>
@@ -426,7 +426,7 @@
           <input id="pCondition" type="text" required placeholder="Ví dụ: Mới 95%, cũ, còn dùng tốt..." />
         </div>
         <div class="field">
-          <label for="pAddress">Địa chỉ (chỉ ghi xã hoặc khu vực, không ghi số nhà)</label>
+          <label for="pAddress">Địa chỉ (chỉ ghi cấp tỉnh/thành phố vag cấp xã)</label>
           <input id="pAddress" type="text" required placeholder="Ví dụ: Phước Vĩnh" />
         </div>
         <div class="field">
@@ -540,7 +540,7 @@
         <button type="button" id="btnCloseTerms" class="btn-ghost">✕</button>
       </div>
       <div class="terms-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
-        <p style="color:var(--muted); font-size:12px;">Phiên bản nháp 5 (cần nhà trường phê duyệt trước khi công bố)</p>
+        <p style="color:var(--muted); font-size:12px;">      </p>
 
         <h3>PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
 
@@ -1347,6 +1347,10 @@
             }).join("")}
           </div>
         `;
+      }
+            // Bài chưa duyệt thì người mua không nhắn được
+      if (it.status !== "approved") {
+        return `<div class="meta">🔒 Bài đang chờ duyệt, chưa thể liên hệ riêng.</div>`;
       }
 
       // Người mua: chỉ thấy cuộc trò chuyện của chính mình
