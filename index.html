@@ -1317,7 +1317,9 @@
 
     function renderPrivateChat(it) {
       if (it.post_type === "notice") return "";
-
+      if (it.status !== "approved") {
+        return `<div class="meta">🔒 Bài chưa duyệt: hỏi đáp và liên hệ riêng đang tạm khóa.</div>`;
+      }
       if (!currentUser) {
         return `<button type="button" class="link-btn" style="text-align:left; font-size:12px;" onclick="openAuthModal(false)">🔒 Đăng nhập để liên hệ riêng với người bán</button>`;
       }
@@ -1347,10 +1349,6 @@
             }).join("")}
           </div>
         `;
-      }
-            // Bài chưa duyệt thì người mua không nhắn được
-      if (it.status !== "approved") {
-        return `<div class="meta">🔒 Bài đang chờ duyệt, chưa thể liên hệ riêng.</div>`;
       }
 
       // Người mua: chỉ thấy cuộc trò chuyện của chính mình
@@ -1599,7 +1597,7 @@
     }
 
     function renderCommentsHtml(item) {
-      if (item.status !== "approved" && !(currentUser && (currentUser.id === item.user_id || isStaff(currentProfile)))) return "";
+      if (item.status !== "approved") return "";
       const list = commentsByItem[item.id] || [];
       const staff = isStaff(currentProfile);
       const inputId = `replyInput_${item.id}`;
