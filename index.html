@@ -1599,6 +1599,7 @@
     }
 
     function renderCommentsHtml(item) {
+      if (item.status !== "approved" && !(currentUser && (currentUser.id === item.user_id || isStaff(currentProfile)))) return "";
       const list = commentsByItem[item.id] || [];
       const staff = isStaff(currentProfile);
       const inputId = `replyInput_${item.id}`;
