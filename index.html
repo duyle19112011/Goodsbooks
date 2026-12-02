@@ -71,26 +71,6 @@
     }
     @media (max-width: 600px) { .toolbar { grid-template-columns: 1fr; } }
 
-    .user-row {
-      display: flex; flex-direction: column; gap: 6px;
-      padding: 8px 10px; border-radius: 10px;
-      background: var(--panel-2); border: 1px solid var(--border);
-    }
-    .member-trigger {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      width: 100%; text-align: left; background: transparent; border: none; padding: 4px 2px;
-      font-size: 13px;
-    }
-    .member-choices {
-      display: none; flex-direction: column; gap: 6px;
-      padding-top: 6px; border-top: 1px solid var(--border);
-    }
-    .user-row.open .member-choices { display: flex; }
-    .member-choices button.active-role {
-      border-color: var(--success);
-      box-shadow: inset 0 0 0 1px var(--success);
-    }
-
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px;
     }
@@ -267,7 +247,7 @@
     .terms-body h3 { font-size: 15px; margin: 12px 0 6px; }
     .terms-body p { margin: 0 0 8px; }
 
-    /* ===== Menu ba gạch cho từng bài (bố cục dọc) ===== */
+    /* ===== Menu ba gạch cho từng bài ===== */
     .card-menu { position: absolute; top: 8px; right: 8px; z-index: 5; }
     .card-menu-btn {
       width: 34px; height: 34px; padding: 0; border-radius: 50%;
@@ -303,12 +283,37 @@
     .top-menu.open .top-menu-list { display: flex; }
     .top-menu-list > button { width: 100%; text-align: left; }
     .top-menu-user { font-size: 13px; color: #cbd5e1; padding: 6px 8px; }
-    .member-panel-box {
-      display: none; flex-direction: column; gap: 6px;
-      padding: 6px; border-radius: 10px;
-      background: rgba(11, 16, 32, 0.55); border: 1px solid var(--border);
+
+    /* ===== Phân trang Quản lý thành viên ===== */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+    .page-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 20px 0 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
-    .member-panel-box.open { display: flex; }
+    .page-top h1 { margin: 0; font-size: 24px; }
+    .member-toolbar {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 16px;
+    }
+    @media (max-width: 600px) { .member-toolbar { grid-template-columns: 1fr; } }
+    .member-list { display: flex; flex-direction: column; gap: 10px; }
+    .member-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .member-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .member-name { font-weight: 700; font-size: 15px; }
+    .member-role-badge {
+      font-size: 12px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+      background: var(--panel-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .member-role-badge.sub {
+      background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.45); color: #c7d2fe;
+    }
+    .member-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .member-actions button { font-size: 13px; padding: 7px 11px; }
   </style>
 </head>
 <body>
@@ -329,23 +334,50 @@
       </div>
     </header>
 
-    <section class="hero">
-      <h1>Mua bán, cho tặng và trao đổi đồ cũ.</h1>
-      <p>Đăng món đồ bạn muốn bán, cho hoặc trao đổi</p>
-    </section>
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Tìm theo tên vật phẩm, thông báo, người đăng..." />
-      <select id="filterStatus">
-        <option value="all">Tất cả bài đăng</option>
-        <option value="notice">📢 Thông báo</option>
-        <option value="gift">🎁 Quà tặng</option>
-        <option value="sale">🛒 Mua bán</option>
-        <option value="sold">📦 Đã bán</option>
-        <option value="mine">👤 Bài của tôi</option>
-      </select>
+    <!-- Phân trang 1: Bảng tin chính -->
+    <div id="feedView" class="page-view active">
+      <section class="hero">
+        <h1>Mua bán, cho tặng và trao đổi đồ cũ.</h1>
+        <p>Đăng món đồ bạn muốn bán, cho hoặc trao đổi</p>
+      </section>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Tìm theo tên vật phẩm, thông báo, người đăng..." />
+        <select id="filterStatus">
+          <option value="all">Tất cả bài đăng</option>
+          <option value="notice">📢 Thông báo</option>
+          <option value="gift">🎁 Quà tặng</option>
+          <option value="sale">🛒 Mua bán</option>
+          <option value="sold">📦 Đã bán</option>
+          <option value="mine">👤 Bài của tôi</option>
+        </select>
+      </div>
+
+      <main id="itemsList" class="grid"></main>
     </div>
 
-    <main id="itemsList" class="grid"></main>
+    <!-- Phân trang 2: Quản lý thành viên (chỉ Admin) -->
+    <section id="membersView" class="page-view" aria-label="Quản lý thành viên">
+      <div class="page-top">
+        <div>
+          <h1>🛡️ Quản lý thành viên</h1>
+          <p class="hint" style="margin:4px 0 0;">Dành cho Admin: cấp/hạ quyền Phó Admin hoặc xóa tài khoản thành viên</p>
+        </div>
+        <button type="button" id="btnBackToFeed" class="btn-ghost">← Quay lại bảng tin</button>
+      </div>
+
+      <div id="membersErr" class="err-box"></div>
+
+      <div class="member-toolbar">
+        <input id="memberSearchInput" type="search" placeholder="Tìm theo tên hiển thị hoặc username..." />
+        <select id="memberRoleFilter">
+          <option value="all">Tất cả vai trò</option>
+          <option value="sub_admin">Phó Admin</option>
+          <option value="user">Thành viên</option>
+        </select>
+      </div>
+
+      <div id="membersListContainer" class="member-list"></div>
+    </section>
   </div>
 
   <!-- Modal Giỏ hàng -->
@@ -693,18 +725,23 @@
     let currentProfile = null;
     let isRegisterMode = false;
     let allItems = [];
-    let allMembers = [];
-    let memberPanelOpen = false;
-    let expandedMemberId = null;
     let commentsByItem = {};
     let activeReplyTarget = {};
     let contactsByItem = {};
     let threadsByItem = {};
     let messagesByThread = {};
+    let membersList = [];
+    let activePage = window.location.hash === "#members" ? "members" : "feed";
     let cartIds = loadCartFromStorage();
     let recoveryMode = window.location.hash.includes("type=recovery");
 
     const navActions = document.getElementById("navActions");
+    const feedView = document.getElementById("feedView");
+    const membersView = document.getElementById("membersView");
+    const membersErr = document.getElementById("membersErr");
+    const memberSearchInput = document.getElementById("memberSearchInput");
+    const memberRoleFilter = document.getElementById("memberRoleFilter");
+    const membersListContainer = document.getElementById("membersListContainer");
     const itemsList = document.getElementById("itemsList");
     const searchInput = document.getElementById("searchInput");
     const filterStatus = document.getElementById("filterStatus");
@@ -796,6 +833,7 @@
 
     window.jumpToPost = (itemId) => {
       closeCartModal();
+      switchPage("feed");
 
       let card = document.getElementById(`post_card_${itemId}`);
       if (!card) {
@@ -907,15 +945,16 @@
       return isMainAdmin(profile) || isSubAdmin(profile);
     }
 
+    // Admin và Sub Admin đều xóa được bài của User; User chỉ xóa được bài của chính mình
     function canDeleteItem(item) {
       if (!currentUser) return false;
-      if (isMainAdmin(currentProfile) || isSubAdmin(currentProfile)) return true;
+      if (isStaff(currentProfile)) return true;
       return currentUser.id === item.user_id;
     }
 
     function canEditItem(item) {
       if (!currentUser || item.post_type === "notice") return false;
-      return currentUser.id === item.user_id || isMainAdmin(currentProfile) || isSubAdmin(currentProfile);
+      return currentUser.id === item.user_id || isStaff(currentProfile);
     }
 
     function getRoleBadge(profile) {
@@ -937,6 +976,153 @@
       el.textContent = "";
       el.classList.remove("show");
     }
+
+    function switchPage(page) {
+      if (page === "members" && (!currentUser || !isMainAdmin(currentProfile))) {
+        activePage = "feed";
+      } else {
+        activePage = page;
+      }
+
+      feedView.classList.toggle("active", activePage === "feed");
+      membersView.classList.toggle("active", activePage === "members");
+
+      const targetHash = activePage === "members" ? "#members" : "";
+      if (window.location.hash !== targetHash && !recoveryMode) {
+        history.replaceState(null, "", window.location.pathname + window.location.search + targetHash);
+      }
+
+      if (activePage === "members") {
+        loadMembersList();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderMembersList() {
+      if (!isMainAdmin(currentProfile)) {
+        membersListContainer.innerHTML = `<div class="empty">Chỉ tài khoản Admin mới có quyền truy cập trang này.</div>`;
+        return;
+      }
+
+      const q = (memberSearchInput.value || "").trim().toLowerCase();
+      const roleFilter = memberRoleFilter.value;
+
+      const filtered = membersList.filter((u) => {
+        const uRole = u.role === "sub_admin" ? "sub_admin" : "user";
+        if (roleFilter !== "all" && uRole !== roleFilter) return false;
+        if (!q) return true;
+        const hay = `${u.name || ""} ${u.username || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        membersListContainer.innerHTML = `<div class="empty">Không có thành viên nào phù hợp.</div>`;
+        return;
+      }
+
+      membersListContainer.innerHTML = filtered.map((u) => {
+        const isSub = u.role === "sub_admin";
+        const displayName = u.name || u.username || "Thành viên";
+        const subLabel = u.username ? `@${u.username}` : u.id;
+        return `
+          <div class="member-card">
+            <div class="member-head">
+              <div>
+                <div class="member-name">${escapeHtml(displayName)}</div>
+                <div class="meta">${escapeHtml(subLabel)}</div>
+              </div>
+              <span class="member-role-badge ${isSub ? "sub" : ""}">${isSub ? "🛡️ Phó Admin" : "👤 Thành viên"}</span>
+            </div>
+            <div class="member-actions">
+              <button
+                type="button"
+                class="${isSub ? "btn-primary" : "btn-ghost"}"
+                onclick="setMemberRole('${u.id}', 'sub_admin')"
+              >
+                ${isSub ? "✓ Phó Admin" : "🛡️ Phó Admin"}
+              </button>
+              <button
+                type="button"
+                class="${!isSub ? "btn-info" : "btn-ghost"}"
+                onclick="setMemberRole('${u.id}', 'user')"
+              >
+                ${!isSub ? "✓ Thành viên" : "👤 Thành viên"}
+              </button>
+              <button
+                type="button"
+                class="btn-danger"
+                onclick="deleteMemberAccount('${u.id}', '${escapeJsAttr(displayName)}')"
+              >
+                🗑️ Xóa TK
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadMembersList() {
+      hideBox(membersErr);
+      if (!currentUser || !isMainAdmin(currentProfile)) {
+        membersList = [];
+        renderMembersList();
+        return;
+      }
+
+      membersListContainer.innerHTML = `<div class="empty">Đang tải danh sách thành viên...</div>`;
+      const { data, error } = await sb
+        .from("tt_profiles")
+        .select("id, name, username, role")
+        .order("name", { ascending: true });
+
+      if (error) {
+        showBox(membersErr, "Không tải được danh sách thành viên: " + error.message);
+        membersListContainer.innerHTML = "";
+        return;
+      }
+
+      membersList = (data || []).filter((u) => u.id !== currentUser.id && u.role !== "admin");
+      renderMembersList();
+    }
+
+    window.setMemberRole = async (targetUserId, nextRole) => {
+      if (!isMainAdmin(currentProfile)) return alert("Chỉ Admin mới có quyền phân quyền.");
+      hideBox(membersErr);
+
+      const { error } = await sb.rpc("set_sub_admin", {
+        target_user_id: targetUserId,
+        is_sub_admin: nextRole === "sub_admin"
+      });
+
+      if (error) {
+        showBox(membersErr, "Lỗi cập nhật vai trò: " + error.message);
+        return;
+      }
+
+      await loadMembersList();
+    };
+
+    window.deleteMemberAccount = async (targetUserId, displayName) => {
+      if (!isMainAdmin(currentProfile)) return alert("Chỉ Admin mới có quyền xóa tài khoản.");
+      if (!confirm(`Xóa vĩnh viễn tài khoản "${displayName}" và toàn bộ bài đăng của người này?`)) return;
+      hideBox(membersErr);
+
+      const { error } = await sb.rpc("delete_user_by_admin", {
+        target_user_id: targetUserId
+      });
+
+      if (error) {
+        showBox(membersErr, "Lỗi xóa tài khoản: " + error.message);
+        return;
+      }
+
+      await loadMembersList();
+      await loadItems();
+    };
+
+    memberSearchInput.oninput = renderMembersList;
+    memberRoleFilter.onchange = renderMembersList;
+    document.getElementById("btnBackToFeed").onclick = () => switchPage("feed");
 
     function bindSwitchAuthButton() {
       const btn = document.getElementById("btnSwitchModeInner");
@@ -1109,7 +1295,7 @@
           });
           if (error) throw new Error(error.message);
 
-          alert("Đăng ký thành công! Hãy kiểm tra email (hãy bấm xác nhận để đăng nhập).");
+          alert("Đăng ký thành công! Hãy kiểm tra email (nếu bật xác nhận) rồi đăng nhập.");
           openAuthModal(false);
         } else {
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -1474,6 +1660,8 @@
     };
 
     window.deleteItem = async (id) => {
+      const it = allItems.find((x) => String(x.id) === String(id));
+      if (!it || !canDeleteItem(it)) return alert("Bạn không có quyền xóa bài này.");
       if (!confirm("Xóa bài đăng này?")) return;
       const { data, error } = await sb.from("tt_items").delete().eq("id", id).select("id");
       if (error) return alert("Lỗi xóa bài: " + error.message);
@@ -1483,126 +1671,6 @@
       updateCartButtonLabel();
       await loadItems();
     };
-
-    // ===== Quản lý thành viên trong menu =====
-    async function fetchMembersList() {
-      if (!currentUser || !isMainAdmin(currentProfile)) {
-        allMembers = [];
-        return;
-      }
-      const { data, error } = await sb.from("tt_profiles").select("*");
-      if (error) {
-        allMembers = [{ _error: error.message }];
-        return;
-      }
-      allMembers = (data || []).filter((u) => u.id !== currentUser.id && !isMainAdmin(u));
-    }
-
-    window.toggleMemberMenuSection = async () => {
-      memberPanelOpen = !memberPanelOpen;
-      if (memberPanelOpen && !allMembers.length) {
-        await fetchMembersList();
-      }
-      renderNav(true);
-    };
-
-    window.toggleMemberChoices = (memberId) => {
-      expandedMemberId = (expandedMemberId === String(memberId)) ? null : String(memberId);
-      renderNav(true);
-    };
-
-    window.setMemberRole = async (targetId, makeSub) => {
-      const { error } = await sb.rpc("set_sub_admin", {
-        target_user_id: targetId,
-        make_sub_admin: makeSub
-      });
-      if (error) return alert("Lỗi đổi quyền: " + error.message);
-      await fetchMembersList();
-      renderNav(true);
-    };
-
-    window.deleteUserAccount = async (targetId, userName) => {
-      const ok = confirm(`Xóa vĩnh viễn tài khoản "${userName}" và toàn bộ tin đăng của người này?`);
-      if (!ok) return;
-
-      const { error } = await sb.rpc("delete_user_by_admin", {
-        target_user_id: targetId
-      });
-      if (error) return alert("Lỗi xóa tài khoản: " + error.message);
-
-      alert("Đã xóa tài khoản thành công!");
-      if (expandedMemberId === String(targetId)) expandedMemberId = null;
-      await fetchMembersList();
-      renderNav(true);
-      await loadItems();
-    };
-
-    function buildMemberPanelHtml() {
-      if (!currentUser || !isMainAdmin(currentProfile)) return "";
-
-      let bodyHtml = "";
-      if (allMembers.length === 1 && allMembers[0]._error) {
-        bodyHtml = `<div class="meta">Lỗi tải thành viên: ${escapeHtml(allMembers[0]._error)}</div>`;
-      } else if (!allMembers.length) {
-        bodyHtml = `<div class="meta">Chưa có thành viên nào khác.</div>`;
-      } else {
-        bodyHtml = allMembers.map((u) => {
-          const idStr = String(u.id);
-          const uName = u.name || u["tên"] || idStr;
-          const sub = isSubAdmin(u);
-          const isOpen = expandedMemberId === idStr;
-          const safeName = escapeJsAttr(uName);
-
-          return `
-            <div class="user-row ${isOpen ? "open" : ""}">
-              <button type="button" class="member-trigger" onclick="toggleMemberChoices('${idStr}')">
-                <span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">
-                  <strong>${escapeHtml(uName)}</strong>
-                  <span class="status-pill" style="margin-left:4px;">${sub ? "Phó Admin" : "Thành viên"}</span>
-                </span>
-                <span>${isOpen ? "▴" : "▾"}</span>
-              </button>
-              <div class="member-choices">
-                <button
-                  type="button"
-                  class="btn-success ${sub ? "active-role" : ""}"
-                  style="padding:7px 10px; font-size:12.5px;"
-                  onclick="setMemberRole('${idStr}', true)"
-                >
-                  🛡️ Phó Admin${sub ? " ✓" : ""}
-                </button>
-                <button
-                  type="button"
-                  class="btn-info ${!sub ? "active-role" : ""}"
-                  style="padding:7px 10px; font-size:12.5px;"
-                  onclick="setMemberRole('${idStr}', false)"
-                >
-                  👤 Thành viên${!sub ? " ✓" : ""}
-                </button>
-                <button
-                  type="button"
-                  class="btn-danger"
-                  style="padding:7px 10px; font-size:12.5px;"
-                  onclick="deleteUserAccount('${idStr}', '${safeName}')"
-                >
-                  🗑️ Xóa TK
-                </button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      return `
-        <button type="button" class="btn-ghost" onclick="toggleMemberMenuSection()">
-          <span>🛡️ Quản lý thành viên</span>
-          <span style="float:right;">${memberPanelOpen ? "▴" : "▾"}</span>
-        </button>
-        <div class="member-panel-box ${memberPanelOpen ? "open" : ""}">
-          ${bodyHtml}
-        </div>
-      `;
-    }
 
     function renderNav(keepMenuOpen = false) {
       const wasMenuOpen = keepMenuOpen || Boolean(navActions.querySelector(".top-menu.open"));
@@ -1620,15 +1688,6 @@
       }
 
       navActions.querySelectorAll("button").forEach((btn) => list.appendChild(btn));
-
-      const memberHtml = buildMemberPanelHtml();
-      if (memberHtml) {
-        const wrap = document.createElement("div");
-        wrap.innerHTML = memberHtml;
-        while (wrap.firstElementChild) {
-          list.appendChild(wrap.firstElementChild);
-        }
-      }
 
       navActions.innerHTML = "";
       const menu = document.createElement("div");
@@ -1661,6 +1720,7 @@
       const displayName = getCurrentDisplayName();
       const roleBadge = getRoleBadge(currentProfile);
       const staff = isStaff(currentProfile);
+      const mainAdmin = isMainAdmin(currentProfile);
 
       navActions.innerHTML = `
         <div class="nav-row">
@@ -1672,12 +1732,19 @@
           <button type="button" id="btnOpenCart" class="btn-ghost">🛒 Giỏ hàng (${cartIds.length})</button>
         </div>
         <div class="nav-row">
+          ${mainAdmin ? `<button type="button" id="btnOpenMembersPage" class="btn-info">🛡️ Quản lý thành viên</button>` : ""}
           <button type="button" id="btnLogout" class="btn-ghost">Đăng xuất</button>
         </div>
       `;
       if (staff) document.getElementById("btnOpenNotice").onclick = openNoticeModal;
       document.getElementById("btnOpenPost").onclick = openPostModal;
       document.getElementById("btnOpenCart").onclick = openCartModal;
+      if (mainAdmin) {
+        document.getElementById("btnOpenMembersPage").onclick = () => {
+          navActions.querySelector(".top-menu")?.classList.remove("open");
+          switchPage("members");
+        };
+      }
       document.getElementById("btnLogout").onclick = async () => {
         await sb.auth.signOut();
       };
@@ -2070,14 +2137,8 @@
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       await loadProfile(currentUser);
-      if (!currentUser || !isMainAdmin(currentProfile)) {
-        memberPanelOpen = false;
-        expandedMemberId = null;
-        allMembers = [];
-      } else if (memberPanelOpen) {
-        await fetchMembersList();
-      }
-      renderNav(memberPanelOpen);
+      renderNav();
+      switchPage(activePage);
       await loadItems();
     }
 
