@@ -259,6 +259,38 @@
     .hint { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
     .terms-body h3 { font-size: 15px; margin: 12px 0 6px; }
     .terms-body p { margin: 0 0 8px; }
+    /* ===== Menu ba gạch cho từng bài ===== */
+    .card-menu { position: absolute; top: 8px; right: 8px; z-index: 5; }
+    .card-menu-btn {
+      width: 34px; height: 34px; padding: 0; border-radius: 50%;
+      background: rgba(11, 16, 32, 0.88); border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 18px; line-height: 1; color: #f1f5f9;
+    }
+    .card-menu-list {
+      display: none; position: absolute; right: 0; top: 40px; min-width: 200px;
+      flex-direction: column; gap: 4px; padding: 6px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .card-menu.open .card-menu-list { display: flex; }
+    .card-menu-list button { width: 100%; text-align: left; font-size: 13px; padding: 8px 10px; }
+    .cart-pill-btn { top: 8px; left: 8px; right: auto; }
+    /* ===== Menu ba gạch trên thanh đầu ===== */
+    header { position: relative; padding-right: 56px; }
+    .top-menu { position: absolute; top: 14px; right: 0; z-index: 20; }
+    .top-menu-btn {
+      width: 40px; height: 40px; padding: 0; border-radius: 50%;
+      font-size: 20px; line-height: 1; background: var(--panel-2); border: 1px solid var(--border);
+    }
+    .top-menu-list {
+      display: none; position: absolute; right: 0; top: 48px; min-width: 230px;
+      flex-direction: column; gap: 6px; padding: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .top-menu.open .top-menu-list { display: flex; }
+    .top-menu-list button { width: 100%; text-align: left; }
+    .top-menu-user { font-size: 13px; color: #cbd5e1; padding: 6px 8px; }
   </style>
 </head>
 <body>
@@ -343,8 +375,8 @@
             <input id="regFullName" type="text" placeholder="Ví dụ: Nguyễn Văn A" />
           </div>
           <div class="field">
-            <label for="regPhone">Số điện thoại (không công khai)</label>
-            <input id="regPhone" type="tel" placeholder="Ví dụ: 0912345677" />
+            <label for="regPhone">Số điện thoại</label>
+            <input id="regPhone" type="tel" placeholder="Ví dụ: 0912345678" />
           </div>
         </div>
 
@@ -354,7 +386,7 @@
         </div>
 
         <div class="field">
-          <label for="authUsername">Tên đăng nhập (3–20 ký tự, không dấu, không viết hoa, "_" thanh cho phím cách)</label>
+          <label for="authUsername">Tên đăng nhập (3–20 ký tự: chữ thường, không dấu, không số, không cách)</label>
           <input id="authUsername" type="text" required minlength="3" maxlength="20"
                  placeholder="Ví dụ: nguyen_van_a" autocomplete="username" />
         </div>
@@ -426,7 +458,7 @@
           <input id="pCondition" type="text" required placeholder="Ví dụ: Mới 95%, cũ, còn dùng tốt..." />
         </div>
         <div class="field">
-          <label for="pAddress">Địa chỉ (chỉ ghi cấp tỉnh/thành phố vag cấp xã)</label>
+          <label for="pAddress">Địa chỉ (chỉ ghi cấp tỉnh/thành phố và cấp xã)</label>
           <input id="pAddress" type="text" required placeholder="Ví dụ: Phước Vĩnh" />
         </div>
         <div class="field">
@@ -478,7 +510,7 @@
           <input id="eCondition" type="text" required />
         </div>
         <div class="field">
-          <label for="eAddress">Địa chỉ (chỉ ghi xã hoặc khu vực)</label>
+          <label for="eAddress">Địa chỉ (chỉ ghi Tp/xã hoặc khu vực)</label>
           <input id="eAddress" type="text" required />
         </div>
         <div class="field">
@@ -540,8 +572,7 @@
         <button type="button" id="btnCloseTerms" class="btn-ghost">✕</button>
       </div>
       <div class="terms-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
-        <p style="color:var(--muted); font-size:12px;">      </p>
-
+        
         <h3>PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
 
         <p><strong>Điều 1. Đối tượng sử dụng và Đơn vị vận hành.</strong> Website được tạo ra dành riêng cho học sinh (từ đủ 14 tuổi trở lên), giáo viên và nhân viên đang học tập, công tác tại Trường THPT Phước Vĩnh để mua bán, cho tặng hoặc trao đổi đồ dùng học tập và đồ cũ.</p>
@@ -784,7 +815,7 @@
         .filter(Boolean);
 
       if (!selectedItems.length) {
-        cartItemsContainer.innerHTML = `<div class="empty" style="padding:24px 12px;">Giỏ hàng đang trống. Bấm ô "Thêm vào giỏ hàng" ở góc phải trên cùng sản phẩm để thêm.</div>`;
+        cartItemsContainer.innerHTML = `<div class="empty" style="padding:24px 12px;">Giỏ hàng đang trống. Bấm ô "Thêm vào giỏ hàng" ở góc trên bên trái của sản phẩm để thêm.</div>`;
         cartSummary.innerHTML = `<span>Tổng tiền:</span><span>0 đ</span>`;
         return;
       }
@@ -1317,9 +1348,7 @@
 
     function renderPrivateChat(it) {
       if (it.post_type === "notice") return "";
-      if (it.status !== "approved") {
-        return `<div class="meta">🔒 Bài chưa duyệt: hỏi đáp và liên hệ riêng đang tạm khóa.</div>`;
-      }
+
       if (!currentUser) {
         return `<button type="button" class="link-btn" style="text-align:left; font-size:12px;" onclick="openAuthModal(false)">🔒 Đăng nhập để liên hệ riêng với người bán</button>`;
       }
@@ -1369,6 +1398,13 @@
         </div>
       `;
     }
+
+    window.toggleCardMenu = (btn) => {
+      const menu = btn.parentElement;
+      const wasOpen = menu.classList.contains("open");
+      document.querySelectorAll(".card-menu.open").forEach((m) => m.classList.remove("open"));
+      if (!wasOpen) menu.classList.add("open");
+    };
 
     window.setStatus = async (id, nextStatus) => {
       if (!isStaff(currentProfile)) return alert("Chỉ Admin hoặc Phó Admin mới được duyệt bài.");
@@ -1534,7 +1570,37 @@
 
     document.getElementById("btnRefreshUsers").onclick = loadStaffPanel;
 
+    // Gom các nút trên thanh đầu vào một menu ☰ ở góc phải
     function renderNav() {
+      renderNavInner();
+
+      const badge = navActions.querySelector(".badge-user");
+      const list = document.createElement("div");
+      list.className = "top-menu-list";
+
+      if (badge) {
+        const label = document.createElement("div");
+        label.className = "top-menu-user";
+        label.textContent = badge.textContent;
+        list.appendChild(label);
+      }
+
+      // Chuyển các nút sang menu (giữ nguyên sự kiện đã gắn)
+      navActions.querySelectorAll("button").forEach((btn) => list.appendChild(btn));
+
+      navActions.innerHTML = "";
+      const menu = document.createElement("div");
+      menu.className = "top-menu";
+      menu.innerHTML = `<button type="button" class="top-menu-btn" onclick="toggleTopMenu(this)" aria-label="Menu">☰</button>`;
+      menu.appendChild(list);
+      navActions.appendChild(menu);
+    }
+
+    window.toggleTopMenu = (btn) => {
+      btn.parentElement.classList.toggle("open");
+    };
+
+    function renderNavInner() {
       if (!currentUser) {
         navActions.innerHTML = `
           <div class="nav-row">
@@ -1597,7 +1663,6 @@
     }
 
     function renderCommentsHtml(item) {
-      if (item.status !== "approved") return "";
       const list = commentsByItem[item.id] || [];
       const staff = isStaff(currentProfile);
       const inputId = `replyInput_${item.id}`;
@@ -1794,7 +1859,7 @@
         }
 
         const actionsHtml = (staff || canManageOwner || canDel || canEdit)
-          ? `<div class="card-actions">
+          ? `<div class="card-menu-list">
               ${staff && !isNotice && it.status === "pending" ? `<button type="button" class="btn-success" onclick="setStatus('${it.id}', 'approved')">✅ Duyệt</button><button type="button" class="btn-danger" onclick="setStatus('${it.id}', 'rejected')">❌ Từ chối</button>` : ""}
               ${staff && !isNotice && it.status === "rejected" ? `<button type="button" class="btn-success" onclick="setStatus('${it.id}', 'approved')">✅ Duyệt lại</button>` : ""}
               ${staff ? `
@@ -1830,11 +1895,11 @@
 
         return `
           <article id="post_card_${escapeHtml(it.id)}" class="card ${isPinned ? "pinned" : ""} ${isNotice ? "notice" : ""} ${!isNotice && it.is_sold ? "sold" : ""}">
+            ${actionsHtml ? `<div class="card-menu"><button type="button" class="card-menu-btn" onclick="toggleCardMenu(this)" aria-label="Chức năng">☰</button>${actionsHtml}</div>` : ""}
             ${mediaHtml}
             <div class="card-body">
               ${badgesHtml}
               ${bodyInfoHtml}
-              ${actionsHtml}
               ${renderPrivateChat(it)}
               ${renderCommentsHtml(it)}
             </div>
