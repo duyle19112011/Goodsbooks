@@ -30,8 +30,9 @@
     }
     .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
     header {
+      position: relative;
       display: flex; flex-direction: column; align-items: flex-start;
-      gap: 12px; padding: 14px 0 20px; border-bottom: 1px solid var(--border);
+      gap: 12px; padding: 14px 56px 20px 0; border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
     .brand-logo {
@@ -69,16 +70,27 @@
       display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 18px 0 20px;
     }
     @media (max-width: 600px) { .toolbar { grid-template-columns: 1fr; } }
-    .staff-panel {
-      display: none; margin-bottom: 20px; padding: 14px; border-radius: 14px;
-      background: var(--panel); border: 1px solid var(--border);
-    }
-    .staff-panel.show { display: block; }
+
     .user-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 10px 12px; border-radius: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px; border-radius: 10px;
       background: var(--panel-2); border: 1px solid var(--border);
     }
+    .member-trigger {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; text-align: left; background: transparent; border: none; padding: 4px 2px;
+      font-size: 13px;
+    }
+    .member-choices {
+      display: none; flex-direction: column; gap: 6px;
+      padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .user-row.open .member-choices { display: flex; }
+    .member-choices button.active-role {
+      border-color: var(--success);
+      box-shadow: inset 0 0 0 1px var(--success);
+    }
+
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px;
     }
@@ -90,7 +102,6 @@
     .card.pinned { border-color: rgba(245, 158, 11, 0.55); }
     .card.notice { border-color: rgba(99, 102, 241, 0.5); }
     .card.sold { opacity: 0.72; }
-    /* Viền đỏ nhấp nháy: chu kỳ 0.5s (sáng 0.3s, tắt 0.2s), chạy 4 lần = 2s */
     .card.blink-red {
       animation: blinkRed 0.5s linear 4;
     }
@@ -110,7 +121,7 @@
       display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px;
     }
     .cart-pill-btn {
-      position: absolute; top: 8px; right: 8px; z-index: 3;
+      position: absolute; top: 8px; left: 8px; z-index: 3;
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 8px; border-radius: 8px;
       font-size: 11.5px; font-weight: 600; line-height: 1.2;
@@ -160,10 +171,6 @@
     .notice-tag { font-size: 14px; font-weight: 700; color: #a5b4fc; }
     .title { font-size: 16px; font-weight: 700; margin: 0; }
     .meta { font-size: 13px; color: var(--muted); white-space: pre-line; }
-    .card-actions {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
     .qa-box {
       margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 8px;
@@ -259,7 +266,8 @@
     .hint { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
     .terms-body h3 { font-size: 15px; margin: 12px 0 6px; }
     .terms-body p { margin: 0 0 8px; }
-    /* ===== Menu ba gạch cho từng bài ===== */
+
+    /* ===== Menu ba gạch cho từng bài (bố cục dọc) ===== */
     .card-menu { position: absolute; top: 8px; right: 8px; z-index: 5; }
     .card-menu-btn {
       width: 34px; height: 34px; padding: 0; border-radius: 50%;
@@ -267,30 +275,40 @@
       font-size: 18px; line-height: 1; color: #f1f5f9;
     }
     .card-menu-list {
-      display: none; position: absolute; right: 0; top: 40px; width: max-content;
-      flex-direction: column; gap: 4px; padding: 6px;
+      display: none; position: absolute; right: 0; top: 40px;
+      min-width: 156px; width: max-content;
+      flex-direction: column; gap: 6px; padding: 8px;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
     .card-menu.open .card-menu-list { display: flex; }
-    .card-menu-list button { width: 100%; text-align: left; font-size: 13px; padding: 8px 10px; }
-    .cart-pill-btn { top: 8px; left: 8px; right: auto; }
+    .card-menu-list button {
+      width: 100%; text-align: left; font-size: 13px; padding: 8px 12px; white-space: nowrap;
+    }
+
     /* ===== Menu ba gạch trên thanh đầu ===== */
-    header { position: relative; padding-right: 56px; }
     .top-menu { position: absolute; top: 14px; right: 0; z-index: 20; }
     .top-menu-btn {
       width: 40px; height: 40px; padding: 0; border-radius: 50%;
       font-size: 20px; line-height: 1; background: var(--panel-2); border: 1px solid var(--border);
     }
     .top-menu-list {
-      display: none; position: absolute; right: 0; top: 48px; width: max-content;
+      display: none; position: absolute; right: 0; top: 48px;
+      min-width: 220px; max-width: min(320px, calc(100vw - 32px));
+      max-height: 75vh; overflow-y: auto;
       flex-direction: column; gap: 6px; padding: 8px;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
     .top-menu.open .top-menu-list { display: flex; }
-    .top-menu-list button { width: 100%; text-align: left; }
+    .top-menu-list > button { width: 100%; text-align: left; }
     .top-menu-user { font-size: 13px; color: #cbd5e1; padding: 6px 8px; }
+    .member-panel-box {
+      display: none; flex-direction: column; gap: 6px;
+      padding: 6px; border-radius: 10px;
+      background: rgba(11, 16, 32, 0.55); border: 1px solid var(--border);
+    }
+    .member-panel-box.open { display: flex; }
   </style>
 </head>
 <body>
@@ -326,14 +344,6 @@
         <option value="mine">👤 Bài của tôi</option>
       </select>
     </div>
-
-    <section id="staffPanel" class="staff-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <strong>🛡️ Quản lý thành viên & quyền Phó Admin</strong>
-        <button type="button" id="btnRefreshUsers" class="btn-ghost" style="padding:6px 10px; font-size:13px;">Tải lại</button>
-      </div>
-      <div id="usersRoleList" style="display:grid; gap:8px;"></div>
-    </section>
 
     <main id="itemsList" class="grid"></main>
   </div>
@@ -572,7 +582,6 @@
         <button type="button" id="btnCloseTerms" class="btn-ghost">✕</button>
       </div>
       <div class="terms-body" style="max-height:60vh; overflow-y:auto; font-size:14px; line-height:1.6; color:#cbd5e1; padding-right:6px;">
-        
         <h3>PHẦN A. THỎA THUẬN SỬ DỤNG</h3>
 
         <p><strong>Điều 1. Đối tượng sử dụng và Đơn vị vận hành.</strong> Website được tạo ra dành riêng cho học sinh (từ đủ 14 tuổi trở lên), giáo viên và nhân viên đang học tập, công tác tại Trường THPT Phước Vĩnh để mua bán, cho tặng hoặc trao đổi đồ dùng học tập và đồ cũ.</p>
@@ -675,7 +684,6 @@
     const SUPABASE_KEY = "sb_publishable_QjN1z2ZHccsBbrgnWINklg_nca4uWGU";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Chỉ các cột công khai. SĐT và địa chỉ không nằm trong danh sách này.
     const PUBLIC_ITEM_COLS = "id,user_id,post_type,seller_name,title,condition,price,image_url,is_sold,is_pinned,created_at,status,rights_confirmed";
     const CART_STORAGE_KEY = "tt_cart_item_ids_v1";
     const TERMS_VERSION = "draft-v5";
@@ -685,6 +693,9 @@
     let currentProfile = null;
     let isRegisterMode = false;
     let allItems = [];
+    let allMembers = [];
+    let memberPanelOpen = false;
+    let expandedMemberId = null;
     let commentsByItem = {};
     let activeReplyTarget = {};
     let contactsByItem = {};
@@ -697,8 +708,6 @@
     const itemsList = document.getElementById("itemsList");
     const searchInput = document.getElementById("searchInput");
     const filterStatus = document.getElementById("filterStatus");
-    const staffPanel = document.getElementById("staffPanel");
-    const usersRoleList = document.getElementById("usersRoleList");
 
     const cartModal = document.getElementById("cartModal");
     const cartItemsContainer = document.getElementById("cartItemsContainer");
@@ -802,7 +811,6 @@
       }
 
       card.scrollIntoView({ behavior: "smooth", block: "center" });
-      // Bật lại hiệu ứng nhấp nháy đỏ, chạy 2 giây (4 chu kỳ x 0.5s)
       card.classList.remove("blink-red");
       void card.offsetWidth;
       card.classList.add("blink-red");
@@ -824,8 +832,6 @@
 
       cartItemsContainer.innerHTML = selectedItems.map((it) => {
         const p = formatPrice(it.price);
-        const c = contactsByItem[String(it.id)];
-        const phoneText = c ? escapeHtml(c.phone || "—") : "Chỉ quản trị và chủ bài xem được";
         return `
           <div class="cart-row">
             <div style="min-width:0;">
@@ -901,14 +907,12 @@
       return isMainAdmin(profile) || isSubAdmin(profile);
     }
 
-    // Chỉ dùng để hiện nút. Quyền thật do database (RLS) quyết định.
     function canDeleteItem(item) {
       if (!currentUser) return false;
       if (isMainAdmin(currentProfile) || isSubAdmin(currentProfile)) return true;
       return currentUser.id === item.user_id;
     }
 
-    // Chỉ dùng để hiện nút Sửa. Database sẽ chặn nếu không đủ quyền.
     function canEditItem(item) {
       if (!currentUser || item.post_type === "notice") return false;
       return currentUser.id === item.user_id || isMainAdmin(currentProfile) || isSubAdmin(currentProfile);
@@ -1009,7 +1013,6 @@
       noticeModal.classList.remove("open");
     }
 
-    // ===== Thỏa thuận sử dụng =====
     function openTerms() {
       termsModal.classList.add("open");
     }
@@ -1062,7 +1065,6 @@
       alert("Đã gửi link đặt lại mật khẩu tới " + email + ". Hãy kiểm tra hộp thư (cả mục Spam).");
     };
 
-    // ===== Đăng nhập / Đăng ký =====
     authForm.onsubmit = async (e) => {
       e.preventDefault();
       hideBox(authErr);
@@ -1107,13 +1109,12 @@
           });
           if (error) throw new Error(error.message);
 
-          alert("Đăng ký thành công! Hãy kiểm tra email (nếu bật xác nhận) rồi đăng nhập.");
+          alert("Đăng ký thành công! Hãy kiểm tra email (hãy bấm xác nhận để đăng nhập).");
           openAuthModal(false);
         } else {
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw new Error("Sai Gmail hoặc mật khẩu.");
 
-          // Tên đăng nhập phải khớp với tài khoản. Tài khoản cũ chưa có tên thì bỏ qua bước này.
           const { data: profile } = await sb
             .from("tt_profiles")
             .select("username")
@@ -1245,7 +1246,6 @@
 
         const { data, error } = await sb.from("tt_items").update(payload).eq("id", id).select("id");
         if (error) throw new Error("Lỗi sửa bài: " + error.message);
-        // RLS từ chối thì không báo lỗi mà trả về mảng rỗng
         if (!data || !data.length) throw new Error("Bạn không có quyền sửa bài này.");
 
         const ownerNotStaff = currentUser.id === item.user_id && !isStaff(currentProfile);
@@ -1299,7 +1299,6 @@
       }
     };
 
-    // ===== Liên hệ riêng theo từng bài =====
     window.sendPrivate = async (event, itemId, threadId, inputId) => {
       event.preventDefault();
       if (!currentUser) return openAuthModal(false);
@@ -1316,7 +1315,6 @@
           .select("id")
           .single();
         if (tErr) {
-          // Đã có cuộc trò chuyện từ trước: tải lại để lấy đúng
           await loadPrivateChats();
           return alert("Không mở được cuộc trò chuyện: " + tErr.message);
         }
@@ -1355,7 +1353,6 @@
 
       const threads = threadsByItem[String(it.id)] || [];
 
-      // Chủ bài: xem và trả lời mọi cuộc trò chuyện của bài mình
       if (currentUser.id === it.user_id) {
         if (!threads.length) {
           return `<div class="qa-box"><div class="qa-head">🔒 Liên hệ riêng</div><div class="meta">Chưa có ai liên hệ riêng cho bài này.</div></div>`;
@@ -1380,7 +1377,6 @@
         `;
       }
 
-      // Người mua: chỉ thấy cuộc trò chuyện của chính mình
       const mine = threads.find((t) => t.buyer_id === currentUser.id);
       const msgs = mine ? (messagesByThread[mine.id] || []) : [];
       const inputId = `pm_new_${it.id}`;
@@ -1416,7 +1412,6 @@
         .eq("id", id)
         .select("id");
       if (error) return alert("Lỗi cập nhật trạng thái: " + error.message);
-      // RLS từ chối (ví dụ Phó Admin duyệt bài khối khác) thì không báo lỗi
       if (!data || !data.length) return alert("Bạn không có quyền duyệt bài này.");
       await loadItems();
     };
@@ -1480,7 +1475,6 @@
 
     window.deleteItem = async (id) => {
       if (!confirm("Xóa bài đăng này?")) return;
-      // RLS từ chối thì không báo lỗi mà trả về mảng rỗng, nên phải kiểm tra data
       const { data, error } = await sb.from("tt_items").delete().eq("id", id).select("id");
       if (error) return alert("Lỗi xóa bài: " + error.message);
       if (!data || !data.length) return alert("Bạn không có quyền xóa bài này.");
@@ -1490,13 +1484,41 @@
       await loadItems();
     };
 
-    window.toggleSubAdmin = async (targetId, makeSub) => {
+    // ===== Quản lý thành viên trong menu =====
+    async function fetchMembersList() {
+      if (!currentUser || !isMainAdmin(currentProfile)) {
+        allMembers = [];
+        return;
+      }
+      const { data, error } = await sb.from("tt_profiles").select("*");
+      if (error) {
+        allMembers = [{ _error: error.message }];
+        return;
+      }
+      allMembers = (data || []).filter((u) => u.id !== currentUser.id && !isMainAdmin(u));
+    }
+
+    window.toggleMemberMenuSection = async () => {
+      memberPanelOpen = !memberPanelOpen;
+      if (memberPanelOpen && !allMembers.length) {
+        await fetchMembersList();
+      }
+      renderNav(true);
+    };
+
+    window.toggleMemberChoices = (memberId) => {
+      expandedMemberId = (expandedMemberId === String(memberId)) ? null : String(memberId);
+      renderNav(true);
+    };
+
+    window.setMemberRole = async (targetId, makeSub) => {
       const { error } = await sb.rpc("set_sub_admin", {
         target_user_id: targetId,
         make_sub_admin: makeSub
       });
       if (error) return alert("Lỗi đổi quyền: " + error.message);
-      await loadStaffPanel();
+      await fetchMembersList();
+      renderNav(true);
     };
 
     window.deleteUserAccount = async (targetId, userName) => {
@@ -1509,69 +1531,81 @@
       if (error) return alert("Lỗi xóa tài khoản: " + error.message);
 
       alert("Đã xóa tài khoản thành công!");
-      await loadStaffPanel();
+      if (expandedMemberId === String(targetId)) expandedMemberId = null;
+      await fetchMembersList();
+      renderNav(true);
       await loadItems();
     };
 
-    async function loadStaffPanel() {
-      if (!currentUser || !isMainAdmin(currentProfile)) {
-        staffPanel.classList.remove("show");
-        return;
-      }
-      staffPanel.classList.add("show");
-      usersRoleList.innerHTML = `<div class="meta">Đang tải danh sách thành viên...</div>`;
+    function buildMemberPanelHtml() {
+      if (!currentUser || !isMainAdmin(currentProfile)) return "";
 
-      const { data, error } = await sb.from("tt_profiles").select("*");
-      if (error) {
-        usersRoleList.innerHTML = `<div class="meta">Không đọc được danh sách hồ sơ: ${escapeHtml(error.message)}</div>`;
-        return;
-      }
+      let bodyHtml = "";
+      if (allMembers.length === 1 && allMembers[0]._error) {
+        bodyHtml = `<div class="meta">Lỗi tải thành viên: ${escapeHtml(allMembers[0]._error)}</div>`;
+      } else if (!allMembers.length) {
+        bodyHtml = `<div class="meta">Chưa có thành viên nào khác.</div>`;
+      } else {
+        bodyHtml = allMembers.map((u) => {
+          const idStr = String(u.id);
+          const uName = u.name || u["tên"] || idStr;
+          const sub = isSubAdmin(u);
+          const isOpen = expandedMemberId === idStr;
+          const safeName = escapeJsAttr(uName);
 
-      const others = (data || []).filter((u) => u.id !== currentUser.id && !isMainAdmin(u));
-      if (!others.length) {
-        usersRoleList.innerHTML = `<div class="meta">Chưa có thành viên nào khác.</div>`;
-        return;
-      }
-
-      usersRoleList.innerHTML = others.map((u) => {
-        const uName = u.name || u["tên"] || u.id;
-        const uPhone = u.phone || u["điện thoại"] || "";
-        const sub = isSubAdmin(u);
-        const safeName = escapeJsAttr(uName);
-        return `
-          <div class="user-row">
-            <div>
-              <strong>${escapeHtml(uName)}</strong>
-              ${uPhone ? `<span class="meta"> • ${escapeHtml(uPhone)}</span>` : ""}
-              <span class="status-pill" style="margin-left:6px;">${sub ? "Phó Admin" : "Người dùng"}</span>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <button
-                type="button"
-                class="${sub ? "btn-danger" : "btn-success"}"
-                style="padding:6px 10px; font-size:13px;"
-                onclick="toggleSubAdmin('${u.id}', ${!sub})"
-              >
-                ${sub ? "Gỡ quyền Phó Admin" : "Cấp quyền Phó Admin"}
+          return `
+            <div class="user-row ${isOpen ? "open" : ""}">
+              <button type="button" class="member-trigger" onclick="toggleMemberChoices('${idStr}')">
+                <span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">
+                  <strong>${escapeHtml(uName)}</strong>
+                  <span class="status-pill" style="margin-left:4px;">${sub ? "Phó Admin" : "Thành viên"}</span>
+                </span>
+                <span>${isOpen ? "▴" : "▾"}</span>
               </button>
-              <button
-                type="button"
-                class="btn-danger"
-                style="padding:6px 10px; font-size:13px;"
-                onclick="deleteUserAccount('${u.id}', '${safeName}')"
-              >
-                Xóa TK
-              </button>
+              <div class="member-choices">
+                <button
+                  type="button"
+                  class="btn-success ${sub ? "active-role" : ""}"
+                  style="padding:7px 10px; font-size:12.5px;"
+                  onclick="setMemberRole('${idStr}', true)"
+                >
+                  🛡️ Phó Admin${sub ? " ✓" : ""}
+                </button>
+                <button
+                  type="button"
+                  class="btn-info ${!sub ? "active-role" : ""}"
+                  style="padding:7px 10px; font-size:12.5px;"
+                  onclick="setMemberRole('${idStr}', false)"
+                >
+                  👤 Thành viên${!sub ? " ✓" : ""}
+                </button>
+                <button
+                  type="button"
+                  class="btn-danger"
+                  style="padding:7px 10px; font-size:12.5px;"
+                  onclick="deleteUserAccount('${idStr}', '${safeName}')"
+                >
+                  🗑️ Xóa TK
+                </button>
+              </div>
             </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      }
+
+      return `
+        <button type="button" class="btn-ghost" onclick="toggleMemberMenuSection()">
+          <span>🛡️ Quản lý thành viên</span>
+          <span style="float:right;">${memberPanelOpen ? "▴" : "▾"}</span>
+        </button>
+        <div class="member-panel-box ${memberPanelOpen ? "open" : ""}">
+          ${bodyHtml}
+        </div>
+      `;
     }
 
-    document.getElementById("btnRefreshUsers").onclick = loadStaffPanel;
-
-    // Gom các nút trên thanh đầu vào một menu ☰ ở góc phải
-    function renderNav() {
+    function renderNav(keepMenuOpen = false) {
+      const wasMenuOpen = keepMenuOpen || Boolean(navActions.querySelector(".top-menu.open"));
       renderNavInner();
 
       const badge = navActions.querySelector(".badge-user");
@@ -1585,12 +1619,20 @@
         list.appendChild(label);
       }
 
-      // Chuyển các nút sang menu (giữ nguyên sự kiện đã gắn)
       navActions.querySelectorAll("button").forEach((btn) => list.appendChild(btn));
+
+      const memberHtml = buildMemberPanelHtml();
+      if (memberHtml) {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = memberHtml;
+        while (wrap.firstElementChild) {
+          list.appendChild(wrap.firstElementChild);
+        }
+      }
 
       navActions.innerHTML = "";
       const menu = document.createElement("div");
-      menu.className = "top-menu";
+      menu.className = `top-menu ${wasMenuOpen ? "open" : ""}`;
       menu.innerHTML = `<button type="button" class="top-menu-btn" onclick="toggleTopMenu(this)" aria-label="Menu">☰</button>`;
       menu.appendChild(list);
       navActions.appendChild(menu);
@@ -1817,7 +1859,6 @@
             </button>`
           : "";
 
-        // Nhãn chờ duyệt: chỉ chủ bài và staff thấy
         const canSeePending = currentUser && (currentUser.id === it.user_id || staff);
         const pendingBadge = (it.status === "pending" && canSeePending)
           ? `<span class="pill-wait">⏳ Chờ duyệt</span>`
@@ -1834,7 +1875,6 @@
             </div>`
           : "";
 
-        // SĐT và địa chỉ: chỉ quản trị và chủ bài nhận được từ tt_get_contacts
         const contact = contactsByItem[String(it.id)];
         const hiddenText = "Chỉ quản trị và chủ bài xem được";
 
@@ -1935,7 +1975,6 @@
       renderItems();
     }
 
-    // Lấy SĐT và địa chỉ cho những bài mình được xem (quản trị hoặc chủ bài)
     async function loadContacts() {
       if (!currentUser) {
         contactsByItem = {};
@@ -1951,7 +1990,6 @@
       contactsByItem = map;
     }
 
-    // Tải các cuộc trò chuyện riêng mà mình tham gia (RLS chỉ trả về đúng phần của mình)
     async function loadPrivateChats() {
       if (!currentUser) {
         threadsByItem = {};
@@ -2001,7 +2039,6 @@
       }
       allItems = data || [];
 
-      // Bỏ khỏi giỏ các bài đã bị xóa, để số đếm giỏ hàng luôn đúng
       const existingIds = new Set(allItems.map((it) => String(it.id)));
       const cleanedCart = cartIds.filter((id) => existingIds.has(id));
       if (cleanedCart.length !== cartIds.length) {
@@ -2019,7 +2056,6 @@
     searchInput.oninput = renderItems;
     filterStatus.onchange = renderItems;
 
-    // ===== Đặt lại mật khẩu từ link trong email =====
     function openRecoveryModal() {
       hideBox(recoveryErr);
       recoveryForm.reset();
@@ -2034,12 +2070,17 @@
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
       await loadProfile(currentUser);
-      renderNav();
-      await loadStaffPanel();
+      if (!currentUser || !isMainAdmin(currentProfile)) {
+        memberPanelOpen = false;
+        expandedMemberId = null;
+        allMembers = [];
+      } else if (memberPanelOpen) {
+        await fetchMembersList();
+      }
+      renderNav(memberPanelOpen);
       await loadItems();
     }
 
-    // Hủy: đăng xuất phiên tạm từ link, chưa đổi mật khẩu thì không cho vào tài khoản
     async function cancelRecovery() {
       recoveryMode = false;
       closeRecoveryModal();
@@ -2077,7 +2118,6 @@
         openRecoveryModal();
         return;
       }
-      // Đang đặt lại mật khẩu thì chưa tải trạng thái đăng nhập
       if (recoveryMode) return;
       await refreshAuthState();
     });
